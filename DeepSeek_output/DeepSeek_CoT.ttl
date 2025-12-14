@@ -1,0 +1,82 @@
+```turtle
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+
+owl:Ontology rdf:type owl:Ontology ;
+    rdfs:comment "Ontology for XR training scenarios related to operating a Trotec laser cutter." ;
+    rdfs:label "LaserCutterTrainingOntology" .
+
+ex:LaserCutter
+    rdf:type owl:Class ;
+    rdfs:label "Laser Cutter" ;
+    rdfs:comment "The device being operated in the XR training scenario." .
+
+ex:Student
+    rdf:type owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:comment "The learner in the XR training scenario." .
+
+ex:Material
+    rdf:type owl:Class ;
+    rdfs:label "Material" ;
+    rdfs:comment "The material being placed on the cutting bed." .
+
+ex:Position
+    rdf:type owl:Class ;
+    rdfs:label "Position" ;
+    rdfs:comment "The location where the material is placed." .
+
+ex:Calibrate
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "calibrate" ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:LaserCutter ;
+    rdfs:comment "The action of calibrating the nozzle of the laser cutter." .
+
+ex:SetupDesign
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "setupDesign" ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:LaserCutter ;
+    rdfs:comment "The action of setting up the design on the laser cutter." .
+
+ex:AdjustVacuum
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "adjustVacuum" ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:LaserCutter ;
+    rdfs:comment "The action of adjusting the vacuum settings on the laser cutter." .
+
+ex:StartCutting
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "startCutting" ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:LaserCutter ;
+    rdfs:comment "The action of initiating the cutting process on the laser cutter." .
+
+ex:PositionMaterial
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "positionMaterial" ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:Material ;
+    rdfs:comment "The action of placing the material on the cutting bed." .
+
+ex:PowerOn
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "powerOn" ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:LaserCutter ;
+    rdfs:comment "The action of powering on the laser cutter." .
+
+ex:ex:LaserCutter ex:powerOn ex:Student .
+ex:ex:LaserCutter ex:positionMaterial ex:Material .
+ex:ex:LaserCutter ex:calibrate ex:Student .
+ex:ex:LaserCutter ex:setupDesign ex:Student .
+ex:ex:LaserCutter ex:adjustVacuum ex:Student .
+ex:ex:LaserCutter ex:startCutting ex:Student .
+```

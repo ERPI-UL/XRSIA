@@ -1,0 +1,1474 @@
+@prefix : <http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/> .
+
+<http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasActionSteps
+:hasActionSteps rdf:type owl:ObjectProperty ;
+                rdfs:domain :Activity ;
+                rdfs:range :Action ;
+                rdfs:label "hasActionSteps"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasAugmentation
+:hasAugmentation rdf:type owl:ObjectProperty ;
+                 rdfs:domain [ rdf:type owl:Class ;
+                               owl:unionOf ( :Activate
+                                             :Deactivates
+                                           )
+                             ] ;
+                 rdfs:range [ rdf:type owl:Class ;
+                              owl:unionOf ( :Action
+                                            :Predicates
+                                            :Primitives
+                                            :Warnings
+                                          )
+                            ] ;
+                 rdfs:comment "Instruct the AR training system to play or display the augmentation with the target id provided"@en ;
+                 rdfs:label "hasAugmentation"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasDestination
+:hasDestination rdf:type owl:ObjectProperty ;
+                rdfs:domain :Messages ;
+                rdfs:comment "Define the target of the message through IRI"@en ;
+                rdfs:label "hasDestination"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasDetactablesType
+:hasDetactablesType rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Detectable ;
+                    rdfs:range :DetectableType ;
+                    rdfs:comment "May be either a marker or a workplace anchor relative to the workplace origin"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasInstruction
+:hasInstruction rdf:type owl:ObjectProperty ;
+                rdfs:domain :Action ;
+                rdfs:range :Instruction ;
+                rdfs:comment "Directives and prompts for the learner for this particular action step"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasOrigin
+:hasOrigin rdf:type owl:ObjectProperty ;
+           rdfs:domain :Workplace ;
+           rdfs:range :Detectable ;
+           rdfs:comment "Define the id of a detectable that marks the world origin for the workplace"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasPoi
+:hasPoi rdf:type owl:ObjectProperty ;
+        rdfs:domain [ rdf:type owl:Class ;
+                      owl:unionOf ( :Activate
+                                    :Deactivates
+                                    :Persons
+                                    :Places
+                                    :Things
+                                  )
+                    ] ;
+        rdfs:range :Poi ;
+        rdfs:comment "Points of interest for the person, place or thing"@en ;
+        rdfs:label "hasPoi"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasPrimitiveType
+:hasPrimitiveType rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Predicates ;
+                  rdfs:range :Primitives ;
+                  rdfs:comment "Type is an instance of primitive.id (1.9.1a)"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasTriggerMode
+:hasTriggerMode rdf:type owl:ObjectProperty ;
+                rdfs:domain :Trigger ;
+                rdfs:range :TriggerMode ;
+                rdfs:comment "Define which triggering mode is enabled"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasType
+:hasType rdf:type owl:ObjectProperty ;
+         rdfs:domain :Devices ,
+                     [ rdf:type owl:Class ;
+                       owl:unionOf ( :Action
+                                     :Activate
+                                     :Apps
+                                     :Deactivates
+                                     :Detectable
+                                     :Devices
+                                     :Messages
+                                     :Predicates
+                                     :Warnings
+                                   )
+                     ] .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/involveObject
+:involveObject rdf:type owl:ObjectProperty ;
+               rdfs:domain :Workplace ;
+               rdfs:range :Things ;
+               rdfs:comment "A workplace is made up of various objects for carrying out the task"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isActionType
+:isActionType rdf:type owl:ObjectProperty ;
+              rdfs:domain :Action ;
+              rdfs:range :ActionType ;
+              rdfs:comment "Define the type of the action"@en ;
+              rdfs:label "isActionType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isActivating
+:isActivating rdf:type owl:ObjectProperty ;
+              rdfs:domain [ rdf:type owl:Class ;
+                            owl:unionOf ( :Enter
+                                          :Exit
+                                        )
+                          ] ;
+              rdfs:range :Activate ;
+              rdfs:comment "Augmentations that will be activated"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isAugmentationType
+:isAugmentationType rdf:type owl:ObjectProperty ;
+                    rdfs:domain [ rdf:type owl:Class ;
+                                  owl:unionOf ( :Activate
+                                                :Deactivates
+                                              )
+                                ] ;
+                    rdfs:range :AugmentationType ;
+                    rdfs:comment "Specify which augmentation type the id refers to"@en ;
+                    rdfs:label "isAugmentationType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isDeactivating
+:isDeactivating rdf:type owl:ObjectProperty ;
+                rdfs:domain [ rdf:type owl:Class ;
+                              owl:unionOf ( :Enter
+                                            :Exit
+                                          )
+                            ] ;
+                rdfs:range :Deactivates ;
+                rdfs:comment "Augmentations that will be deactivated"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isDisplayedOn
+:isDisplayedOn rdf:type owl:ObjectProperty ;
+               rdfs:domain [ rdf:type owl:Class ;
+                             owl:unionOf ( :Action
+                                           :Activate
+                                           :Deactivates
+                                           :Trigger
+                                         )
+                           ] ;
+               rdfs:range :ViewportType ;
+               rdfs:comment "The visual area in which any instruction contained in the action is displayed"@en ;
+               rdfs:label "isDisplayedOn"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isLocatedAt
+:isLocatedAt rdf:type owl:ObjectProperty ;
+             rdfs:domain :Action ;
+             rdfs:range :Places ;
+             rdfs:comment "Refer to a particular place where the action happens"@en ;
+             rdfs:label "isLocatedAt"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isMessageType
+:isMessageType rdf:type owl:ObjectProperty ;
+               rdfs:domain :Messages .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isOwnedBy
+:isOwnedBy rdf:type owl:ObjectProperty ;
+           rdfs:domain :Devices ;
+           rdfs:range :Persons ;
+           rdfs:comment "IRI of the owner of a device"@en ;
+           rdfs:label "isOwnedBy"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isReferingTo
+:isReferingTo rdf:type owl:ObjectProperty ;
+              rdfs:domain :Trigger ;
+              rdfs:range [ rdf:type owl:Class ;
+                           owl:unionOf ( :Action
+                                         :Sensors
+                                       )
+                         ] .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isTargeting
+:isTargeting rdf:type owl:ObjectProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( :Activate
+                                         :Deactivates
+                                       )
+                         ] ;
+             rdfs:range [ rdf:type owl:Class ;
+                          owl:unionOf ( :Persons
+                                        :Places
+                                        :Things
+                                      )
+                        ] ;
+             rdfs:comment "Reference to unique identifier of a tangible in the workplace model"@en ;
+             rdfs:label "isTargeting"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isTriggerType
+:isTriggerType rdf:type owl:ObjectProperty ;
+               rdfs:domain :Trigger ;
+               rdfs:range :TriggerEntityType ;
+               rdfs:comment "Specify type of the entity it is sensitive to. It is the type property in IEEE ARLEM"@en ;
+               rdfs:label "isTriggerType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/isTriggeredBy
+:isTriggeredBy rdf:type owl:ObjectProperty ;
+               rdfs:domain :Action ;
+               rdfs:range :Trigger ;
+               rdfs:comment "Specifies which different triggers instigate the state change from enter to exit of an action. It is equivalent to 'mode' in IEEE ARLEM"@en ;
+               rdfs:label "isTriggeredBy"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/onEnter
+:onEnter rdf:type owl:ObjectProperty ;
+         rdfs:domain :Action ;
+         rdfs:range :Enter ;
+         rdfs:label "onEnter"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/onExit
+:onExit rdf:type owl:ObjectProperty ;
+        rdfs:domain :Action ;
+        rdfs:range :Exit ;
+        rdfs:label "onExit"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/startWith
+:startWith rdf:type owl:ObjectProperty ;
+           rdfs:domain :Activity ;
+           rdfs:range :Action ;
+           rdfs:comment "Reference to the IRI of the action to start with"@en ;
+           rdfs:label "startWith"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/useDetactable
+:useDetactable rdf:type owl:ObjectProperty ;
+               rdfs:domain [ rdf:type owl:Class ;
+                             owl:unionOf ( :Persons
+                                           :Places
+                                           :Things
+                                         )
+                           ] ;
+               rdfs:range :Detectable ;
+               rdfs:comment "Specify which detectable shall be used to recognize a place, a person or a thing"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/useDevice
+:useDevice rdf:type owl:ObjectProperty ;
+           rdfs:domain :Action ;
+           rdfs:range :Devices ;
+           rdfs:comment "Specify on which device to execute the action"@en ;
+           rdfs:label "useDevice"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/useSensor
+:useSensor rdf:type owl:ObjectProperty ;
+           rdfs:domain :Detectable ;
+           rdfs:range :SensorType ;
+           rdfs:comment "The type of AR tracking subsystem to be used for its detection, routing the configuration data to the correct detection engine"@en .
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/HasPassword
+:HasPassword rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Sensors ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasDescription
+:hasDescription rdf:type owl:DatatypeProperty ;
+                rdfs:domain [ rdf:type owl:Class ;
+                              owl:unionOf ( :Activity
+                                            :Instruction
+                                          )
+                            ] ;
+                rdfs:range xsd:string ;
+                rdfs:comment "More detailed instruction"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasDevice
+:hasDevice rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Action ;
+           rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasElse
+:hasElse rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Ifs ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasKey
+:hasKey rdf:type owl:DatatypeProperty .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasLanguage
+:hasLanguage rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Activity ;
+             rdfs:range xsd:language .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasMbox
+:hasMbox rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Persons ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasMediaURL
+:hasMediaURL rdf:type owl:DatatypeProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( :Activate
+                                         :Deactivates
+                                       )
+                         ] ;
+             rdfs:range xsd:anyURI ;
+             rdfs:comment "URL from which to load a JPEG or PNG image or MP4 video file"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasMode
+:hasMode rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Trigger ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:domain [ rdf:type owl:Class ;
+                       owl:unionOf ( :Activity
+                                     :Apps
+                                     :Devices
+                                     :Persons
+                                     :Places
+                                     :Things
+                                     :Workplace
+                                   )
+                     ] ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasOption
+:hasOption rdf:type owl:DatatypeProperty ;
+           rdfs:domain [ rdf:type owl:Class ;
+                         owl:unionOf ( :Activate
+                                       :Deactivates
+                                     )
+                       ] ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Configuration option for the augmentation"@en ;
+           rdfs:label "hasOption"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasPersona
+:hasPersona rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Persons ;
+            rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasScale
+:hasScale rdf:type owl:DatatypeProperty ;
+          rdfs:domain [ rdf:type owl:Class ;
+                        owl:unionOf ( :Predicates
+                                      :Warnings
+                                    )
+                      ] ;
+          rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasSymbol
+:hasSymbol rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Warnings ;
+           rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasTarget
+:hasTarget rdf:type owl:DatatypeProperty ;
+           rdfs:domain [ rdf:type owl:Class ;
+                         owl:unionOf ( :Activate
+                                       :Deactivates
+                                       :Messages
+                                     )
+                       ] ;
+           rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasThen
+:hasThen rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Ifs ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasTitle
+:hasTitle rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Instruction ;
+          rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasTwitter
+:hasTwitter rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Persons ;
+            rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasType
+:hasType rdf:type owl:DatatypeProperty ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasUrl
+:hasUrl rdf:type owl:DatatypeProperty ;
+        rdfs:domain [ rdf:type owl:Class ;
+                      owl:unionOf ( :Apps
+                                    :Ifs
+                                    :Predicates
+                                    :Sensors
+                                  )
+                    ] ;
+        rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasUsername
+:hasUsername rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Sensors ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasViewport
+:hasViewport rdf:type owl:DatatypeProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( :Action
+                                         :Deactivates
+                                       )
+                         ] ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasWorkplace
+:hasWorkplace rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Activity ;
+              rdfs:range xsd:anyURI .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasX-offset
+:hasX-offset rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Poi ;
+             rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasX-rotation
+:hasX-rotation rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Poi ;
+               rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasX-size
+:hasX-size rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Primitives ;
+           rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasY-offset
+:hasY-offset rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Poi ;
+             rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasY-rotation
+:hasY-rotation rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Poi ;
+               rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasY-size
+:hasY-size rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Primitives ;
+           rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasZ-offset
+:hasZ-offset rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Poi ;
+             rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasZ-rotation
+:hasZ-rotation rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Poi ;
+               rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hasZ-size
+:hasZ-size rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Primitives ;
+           rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/shouldSelfRemove
+:shouldSelfRemove rdf:type owl:DatatypeProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( :Enter
+                                              :Exit
+                                            )
+                              ] ;
+                  rdfs:range xsd:boolean ;
+                  rdfs:label "shouldSelfRemove"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/visibilityTime
+:visibilityTime rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Trigger ;
+                rdfs:range xsd:integer ;
+                rdfs:comment "For 'detect' triggers, a duration for the gaze lock may be specified"@en ;
+                rdfs:label "visibilityTime"@en .
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Action
+:Action rdf:type owl:Class ;
+        rdfs:comment "Action elements describe the steps of the learning activity"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/ActionType
+:ActionType rdf:type owl:Class ;
+            rdfs:comment "Specifies the category of the action and is used for styling visual appearance"@en ;
+            rdfs:label "ActionType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Activate
+:Activate rdf:type owl:Class ;
+          rdfs:comment "Statement to execute effector output: load and display an augmentation to the user"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Activity
+:Activity rdf:type owl:Class ;
+          rdfs:comment "Sequence of action steps, leading the user through the workflow needed to develop and demonstrate competence in the intended learning outcome"@en ;
+          rdfs:label "Activity"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Apps
+:Apps rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/AugmentationType
+:AugmentationType rdf:type owl:Class ;
+                  rdfs:comment "Augmentation type the id refers to"@en ;
+                  rdfs:label "AugmentationType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Deactivates
+:Deactivates rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Detectable
+:Detectable rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/DetectableType
+:DetectableType rdf:type owl:Class ;
+                rdfs:label "DetectableType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Devices
+:Devices rdf:type owl:Class ;
+         rdfs:comment "Devices are the AR hardware delivery systems that the AR training system may communicate with to render the learning experience for the user"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Enter
+:Enter rdf:type owl:Class ;
+       rdfs:comment "Container for augmentations that will be activated or deactivated, and which messages and validation rules will be executed, once the action step is launched"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Exit
+:Exit rdf:type owl:Class ;
+      rdfs:comment "Container for augmentations which will be activated or deactivated, and which messages and validation rules will be executed, once the action step is exited"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Ifs
+:Ifs rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Instruction
+:Instruction rdf:type owl:Class ;
+             rdfs:comment "Human-readable directives and prompts for the learner for this particular action step"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Messages
+:Messages rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Persons
+:Persons rdf:type owl:Class ;
+         rdfs:comment "People in the workplace with whom the user may interact"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Places
+:Places rdf:type owl:Class ;
+        rdfs:comment "Locations within the workplace"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Poi
+:Poi rdf:type owl:Class ;
+     rdfs:comment "Point of interest on a thing, a person or a place"@en ;
+     rdfs:label "Poi"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Predicates
+:Predicates rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Primitives
+:Primitives rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/SensorType
+:SensorType rdf:type owl:Class ;
+            rdfs:label "SensorType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Sensors
+:Sensors rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Things
+:Things rdf:type owl:Class ;
+        rdfs:comment "Physical workplace objects such as tools, machines, furniture, or materials"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Trigger
+:Trigger rdf:type owl:Class ;
+         rdfs:comment "The trigger is enabled after the statements on the enter stack have been evaluated, starting the execution of the stack of exit statements when released"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/TriggerEntityType
+:TriggerEntityType rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/TriggerMode
+:TriggerMode rdf:type owl:Class ;
+             rdfs:comment "Define the way the trigger will be activated"@en ;
+             rdfs:label "TriggerMode"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/ViewportType
+:ViewportType rdf:type owl:Class ;
+              rdfs:comment "The visual area in which any instruction contained in the action is displayed"@en ;
+              rdfs:label "ViewportType"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Warnings
+:Warnings rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/Workplace
+:Workplace rdf:type owl:Class ;
+           rdfs:comment "A physical environment in which users learn by performing tasks with real and virtual objects"@en .
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology#poi_bouton_start&pause
+<http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology#poi_bouton_start&pause> rdf:type owl:NamedIndividual ,
+                                                                                                 :Poi ;
+                                                                                        :hasX-offset "1.15"@en ;
+                                                                                        :hasX-rotation "123"@en ;
+                                                                                        :hasY-offset "-1.45"@en ;
+                                                                                        :hasY-rotation "745"@en ;
+                                                                                        :hasZ-offset "0.85"@en ;
+                                                                                        :hasZ-rotation "964"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/AR_interface
+:AR_interface rdf:type owl:NamedIndividual ,
+                       :Apps ;
+              :hasName "HELP - XR" ;
+              :hasType "prefab" ;
+              :hasUrl "https://helpxr.univ-lorraine.fr/#features" ;
+              rdfs:label "interface_AR" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/ComputerAnchor
+:ComputerAnchor rdf:type owl:NamedIndividual ,
+                         :Detectable ;
+                :hasDetactablesType :anchor ;
+                :useSensor :tracking .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/FrontComputer
+:FrontComputer rdf:type owl:NamedIndividual ,
+                        :Places ;
+               :useDetactable :ComputerAnchor ;
+               :hasName "Standing position in front of the computer"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/FrontTrotec
+:FrontTrotec rdf:type owl:NamedIndividual ,
+                      :Places ;
+             :useDetactable :TrotecAnchor ;
+             :hasName "Standing position in front of the Trotec"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/LF2LAnchor
+:LF2LAnchor rdf:type owl:NamedIndividual ,
+                     :Detectable ;
+            :hasDetactablesType :anchor ;
+            :useSensor :tracking .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/TrotecAnchor
+:TrotecAnchor rdf:type owl:NamedIndividual ,
+                       :Detectable ;
+              :hasDetactablesType :anchor ;
+              :useSensor :tracking .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/WN_1
+:WN_1 rdf:type owl:NamedIndividual ,
+               :Warnings ;
+      :hasScale 2.0 ;
+      :hasSymbol "laser" ;
+      :hasType "image" ;
+      rdfs:label "laserWarning" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/WN_2
+:WN_2 rdf:type owl:NamedIndividual ,
+               :Warnings ;
+      :hasScale 2.0 ;
+      :hasSymbol "eyeprotection" ;
+      :hasType "image" ;
+      rdfs:label "eyeProtectionWarning" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/act_1
+:act_1 rdf:type owl:NamedIndividual ,
+                :Activity ;
+       :hasDescription "Laser cutting is a practice that allows cutting various materials using a laser" ;
+       :hasLanguage ""@en ;
+       :hasName "Using a laser cutter" ;
+       :hasWorkplace "http://www.semanticweb.org/lf2l/ontologies/2025/4/untitled-ontology-19/wp_1" ;
+       rdfs:label "laserCuttingWithTrotec400" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action1
+:action1 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_power_on_general ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger1 ;
+         :onEnter :enter1 ;
+         :onExit :exit1 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action2
+:action2 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_material_placement ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger2 ;
+         :onEnter :enter2 ;
+         :onExit :exit2 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action3
+:action3 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_automatic_nozzle_placement ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger3 ;
+         :onEnter :enter3 ;
+         :onExit :exit3 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action4
+:action4 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_module_creation_settings ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger4 ;
+         :onEnter :enter4 ;
+         :onExit :exit4 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action5
+:action5 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_vacuum_adjustment ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger5 ;
+         :onEnter :enter5 ;
+         :onExit :exit5 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action6
+:action6 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_start_cutting ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger6 ;
+         :onEnter :enter6 ;
+         :onExit :exit6 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action7
+:action7 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_stop_cutting ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger7 ;
+         :onEnter :enter7 ;
+         :onExit :exit7 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action8
+:action8 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_pause ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger8 ;
+         :onEnter :enter8 ;
+         :onExit :exit8 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/action9
+:action9 rdf:type owl:NamedIndividual ,
+                  :Action ;
+         :hasInstruction :instruction_power_off_general ;
+         :isActionType :type_action ;
+         :isDisplayedOn :viewport_action ;
+         :isTriggeredBy :trigger9 ;
+         :onEnter :enter9 ;
+         :onExit :exit9 ;
+         :useDevice :hololens78459 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate1
+:activate1 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingKey ;
+           :hasPoi :poi_cle_position_0 ,
+                   :poi_cle_position_1 ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate2
+:activate2 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingKey ;
+           :hasPoi :poi_cle_position_1 ,
+                   :poi_cle_position_2 ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC ;
+           :hasOption "up" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate3
+:activate3 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingGrid ;
+           :hasPoi :poi_cutting_grid ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate4
+:activate4 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingButton ;
+           :hasPoi :poi_fleche_multidirectionnelle ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate5
+:activate5 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingButton ;
+           :hasPoi :poi_fleches_unidirectionnelle ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate6
+:activate6 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :textLabel ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :ordinateur_01 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate7
+:activate7 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :textLabel ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :ordinateur_01 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate8
+:activate8 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingCircle ;
+           :hasPoi :poi_zone_aspiration ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/activate9
+:activate9 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :blinkingButton ;
+           :hasPoi <http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology#poi_bouton_start&pause> ;
+           :isAugmentationType :augmentation_type_action ;
+           :isDisplayedOn :viewport_action ;
+           :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/anchor
+:anchor rdf:type owl:NamedIndividual ,
+                 :DetectableType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/animation
+:animation rdf:type owl:NamedIndividual ,
+                    :Primitives ;
+           :hasX-size "0.01"@en ;
+           :hasY-size "0.01"@en ;
+           :hasZ-size "0.01"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/audio
+:audio rdf:type owl:NamedIndividual ,
+                :Primitives .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/augmentation_type_action
+:augmentation_type_action rdf:type owl:NamedIndividual ,
+                                   :AugmentationType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/augmentation_type_predicate
+:augmentation_type_predicate rdf:type owl:NamedIndividual ,
+                                      :AugmentationType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/augmentation_type_primitive
+:augmentation_type_primitive rdf:type owl:NamedIndividual ,
+                                      :AugmentationType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/augmentation_type_warning
+:augmentation_type_warning rdf:type owl:NamedIndividual ,
+                                    :AugmentationType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/blinkingButton
+:blinkingButton rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasPrimitiveType :animation ;
+                :hasScale 1 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/blinkingCircle
+:blinkingCircle rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasPrimitiveType :animation ;
+                :hasScale 1 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/blinkingGrid
+:blinkingGrid rdf:type owl:NamedIndividual ,
+                       :Predicates ;
+              :hasPrimitiveType :animation ;
+              :hasScale 1 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/blinkingKey
+:blinkingKey rdf:type owl:NamedIndividual ,
+                      :Predicates ;
+             :hasPrimitiveType :animation ;
+             :hasScale 1 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate1
+:deactivate1 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingKey ;
+             :hasPoi :poi_cle_position_1 ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate2
+:deactivate2 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingKey ;
+             :hasPoi :poi_cle_position_2 ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate3
+:deactivate3 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingGrid ;
+             :hasPoi :poi_cutting_grid ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate4
+:deactivate4 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingButton ;
+             :hasPoi :poi_fleche_multidirectionnelle ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate5
+:deactivate5 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingButton ;
+             :hasPoi :poi_fleches_unidirectionnelle ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate6
+:deactivate6 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :textLabel ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :ordinateur_01 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate7
+:deactivate7 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :textLabel ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :ordinateur_01 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate8
+:deactivate8 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingCircle ;
+             :hasPoi :poi_zone_aspiration ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/deactivate9
+:deactivate9 rdf:type owl:NamedIndividual ,
+                      :Deactivates ;
+             :hasAugmentation :blinkingButton ;
+             :hasPoi <http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology#poi_bouton_start&pause> ;
+             :isAugmentationType :augmentation_type_action ;
+             :isDisplayedOn :viewport_action ;
+             :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter1
+:enter1 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate1 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter2
+:enter2 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate2 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter3
+:enter3 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate3 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter4
+:enter4 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate4 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter5
+:enter5 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate5 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter6
+:enter6 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate6 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter7
+:enter7 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate7 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter8
+:enter8 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate8 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/enter9
+:enter9 rdf:type owl:NamedIndividual ,
+                 :Enter ;
+        :isActivating :activate9 ;
+        :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit1
+:exit1 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate1 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit2
+:exit2 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate2 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit3
+:exit3 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate3 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit4
+:exit4 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate4 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit5
+:exit5 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate5 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit6
+:exit6 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate6 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit7
+:exit7 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate7 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit8
+:exit8 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate8 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/exit9
+:exit9 rdf:type owl:NamedIndividual ,
+                :Exit ;
+       :isDeactivating :deactivate9 ;
+       :shouldSelfRemove "false"^^xsd:boolean .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/hololens78459
+:hololens78459 rdf:type owl:NamedIndividual ,
+                        :Devices ;
+               :hasName "LF2L HoloLens 2"@en ;
+               :hasType "hololens"@en ;
+               rdfs:label "LF2L HoloLens 2"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/image
+:image rdf:type owl:NamedIndividual ,
+                :Primitives ;
+       :hasX-size "0.05"@en ;
+       :hasY-size "0.05"@en ;
+       :hasZ-size "0.05"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_automatic_nozzle_placement
+:instruction_automatic_nozzle_placement rdf:type owl:NamedIndividual ,
+                                                 :Instruction ;
+                                        :hasDescription "Press and hold the vertical arrows on the laser cutter control panel for at least one second to automatically calibrate the table height." ;
+                                        :hasTitle "Adjust nozzle automatically" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_emergency_stop
+:instruction_emergency_stop rdf:type owl:NamedIndividual ,
+                                     :Instruction ;
+                            :hasDescription "Press the red button on the laser cutter control panel once to perform an emergency stop." ;
+                            :hasTitle "Perform emergency stop" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_general_sleep_mode
+:instruction_general_sleep_mode rdf:type owl:NamedIndividual ,
+                                         :Instruction ;
+                                :hasDescription "Press the standby button on the laser cutter computer screen to put the machine in standby mode." ;
+                                :hasTitle "Put Trotec in standby" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_manual_nozzle_placement
+:instruction_manual_nozzle_placement rdf:type owl:NamedIndividual ,
+                                              :Instruction ;
+                                     :hasDescription "Press and hold the multidirectional arrows on the laser cutter control panel for at least one second to manually calibrate the table height." ;
+                                     :hasTitle "Adjust nozzle manually" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_material_placement
+:instruction_material_placement rdf:type owl:NamedIndividual ,
+                                         :Instruction ;
+                                :hasDescription "Place the material on the inner grid, against the top edge." ;
+                                :hasTitle "Place material in machine" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_material_retrieval
+:instruction_material_retrieval rdf:type owl:NamedIndividual ,
+                                         :Instruction ;
+                                :hasDescription "Wait for the suction to stop, open the cover and retrieve the part and material." ;
+                                :hasTitle "Retrieve part and material" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_module_creation_settings
+:instruction_module_creation_settings rdf:type owl:NamedIndividual ,
+                                               :Instruction ;
+                                      :hasDescription "Create your design/model according to your objectives." ;
+                                      :hasTitle "Create cutting design" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_module_startup_settings
+:instruction_module_startup_settings rdf:type owl:NamedIndividual ,
+                                              :Instruction ;
+                                     :hasDescription "Press the button on the laser cutter control panel once to start cutting." ;
+                                     :hasTitle "Start cutting" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_pause
+:instruction_pause rdf:type owl:NamedIndividual ,
+                            :Instruction ;
+                   :hasDescription "After starting the cutting, press the button on the laser cutter control panel once to pause the cutting." ;
+                   :hasTitle "Pause cutting" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_power_off_general
+:instruction_power_off_general rdf:type owl:NamedIndividual ,
+                                        :Instruction ;
+                               :hasDescription "Turn the key counterclockwise to position 0." ;
+                               :hasTitle "Power off the Trotec" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_power_on_computer
+:instruction_power_on_computer rdf:type owl:NamedIndividual ,
+                                        :Instruction ;
+                               :hasDescription "Turn the key clockwise to position 1. Wait for the laser cutter control panel screen to turn on and display the various instructions." ;
+                               :hasTitle "Power on the laser cutter computer" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_power_on_general
+:instruction_power_on_general rdf:type owl:NamedIndividual ,
+                                       :Instruction ;
+                              :hasDescription "Turn the key clockwise to position 2 (start) and wait for the laser cutter to calibrate. The machine is ready at the fourth beep and when the nozzle is no longer moving." ;
+                              :hasTitle "Power on the Trotec" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_site_handling
+:instruction_site_handling rdf:type owl:NamedIndividual ,
+                                    :Instruction ;
+                           :hasDescription "Configure the creation and launch of your module using the Trotec Ruby software." ;
+                           :hasTitle "Use the Trotec Ruby site" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_start_cutting
+:instruction_start_cutting rdf:type owl:NamedIndividual ,
+                                    :Instruction ;
+                           :hasDescription "On the Trotec control panel, click on the file in the waiting list. Press the start button and wait for the cutting." ;
+                           :hasTitle "Start cutting" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_stop_cutting
+:instruction_stop_cutting rdf:type owl:NamedIndividual ,
+                                   :Instruction ;
+                          :hasDescription "Stop the current cut by pressing the button on the laser cutter control panel." ;
+                          :hasTitle "Stop current cutting" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/instruction_vacuum_adjustment
+:instruction_vacuum_adjustment rdf:type owl:NamedIndividual ,
+                                        :Instruction ;
+                               :hasDescription "At the bottom of the tray, unscrew and slide the screws to open or close the filtered suction area then screw back. Make sure the suction area matches the cutting area." ;
+                               :hasTitle "Adjust suction" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/label
+:label rdf:type owl:NamedIndividual ,
+                :Primitives ;
+       :hasX-size "0.01"@en ;
+       :hasY-size "0.01"@en ;
+       :hasZ-size "0.01"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/laserCNC
+:laserCNC rdf:type owl:NamedIndividual ,
+                   :Things ;
+          :useDetactable :TrotecAnchor ;
+          :hasName "Trotec 400"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/mapping
+:mapping rdf:type owl:NamedIndividual ,
+                  :SensorType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/marker
+:marker rdf:type owl:NamedIndividual ,
+                 :DetectableType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/ordinateur_01
+:ordinateur_01 rdf:type owl:NamedIndividual ,
+                        :Things ;
+               :useDetactable :ComputerAnchor ;
+               :hasName "General computer" ;
+               rdfs:label "computer" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_bouton_arret_urgence
+:poi_bouton_arret_urgence rdf:type owl:NamedIndividual ,
+                                   :Poi ;
+                          :hasX-offset "1.15"@en ;
+                          :hasX-rotation "123"@en ;
+                          :hasY-offset "-1.45"@en ;
+                          :hasY-rotation "745"@en ;
+                          :hasZ-offset "0.85"@en ;
+                          :hasZ-rotation "964"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_bouton_stop
+:poi_bouton_stop rdf:type owl:NamedIndividual ,
+                          :Poi ;
+                 :hasX-offset "1.15"@en ;
+                 :hasX-rotation "123"@en ;
+                 :hasY-offset "-1.45"@en ;
+                 :hasY-rotation "745"@en ;
+                 :hasZ-offset "0.85"@en ;
+                 :hasZ-rotation "964"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_cle_position_0
+:poi_cle_position_0 rdf:type owl:NamedIndividual ,
+                             :Poi ;
+                    :hasX-offset "1.55"@en ;
+                    :hasX-rotation "0"@en ;
+                    :hasY-offset "0.23"@en ;
+                    :hasY-rotation "0"@en ;
+                    :hasZ-offset "1.32"@en ;
+                    :hasZ-rotation "45"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_cle_position_1
+:poi_cle_position_1 rdf:type owl:NamedIndividual ,
+                             :Poi ;
+                    :hasX-offset "1.55"@en ;
+                    :hasX-rotation "0"@en ;
+                    :hasY-offset "0.23"@en ;
+                    :hasY-rotation "0"@en ;
+                    :hasZ-offset "1.32"@en ;
+                    :hasZ-rotation "45"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_cle_position_2
+:poi_cle_position_2 rdf:type owl:NamedIndividual ,
+                             :Poi ;
+                    :hasX-offset "1.55"@en ;
+                    :hasX-rotation "0"@en ;
+                    :hasY-offset "0.23"@en ;
+                    :hasY-rotation "0"@en ;
+                    :hasZ-offset "1.32"@en ;
+                    :hasZ-rotation "45"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_cutting_grid
+:poi_cutting_grid rdf:type owl:NamedIndividual ,
+                           :Poi ;
+                  :hasX-offset "0.23"@en ;
+                  :hasX-rotation "0"@en ;
+                  :hasY-offset "2.23"@en ;
+                  :hasY-rotation "0"@en ;
+                  :hasZ-offset "0.53"@en ;
+                  :hasZ-rotation "0"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_fleche_multidirectionnelle
+:poi_fleche_multidirectionnelle rdf:type owl:NamedIndividual ,
+                                         :Poi ;
+                                :hasX-offset "1.15"@en ;
+                                :hasX-rotation "0"@en ;
+                                :hasY-offset "-1.45"@en ;
+                                :hasY-rotation "0"@en ;
+                                :hasZ-offset "0.85"@en ;
+                                :hasZ-rotation "0"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_fleches_unidirectionnelle
+:poi_fleches_unidirectionnelle rdf:type owl:NamedIndividual ,
+                                        :Poi ;
+                               :hasX-offset "1.15"@en ;
+                               :hasX-rotation "0"@en ;
+                               :hasY-offset "-1.45"@en ;
+                               :hasY-rotation "0"@en ;
+                               :hasZ-offset "0.85"@en ;
+                               :hasZ-rotation "0"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_ordinateur_trotec
+:poi_ordinateur_trotec rdf:type owl:NamedIndividual ,
+                                :Poi ;
+                       :hasX-offset "1.15"@en ;
+                       :hasX-rotation "123"@en ;
+                       :hasY-offset "-1.45"@en ;
+                       :hasY-rotation "745"@en ;
+                       :hasZ-offset "0.85"@en ;
+                       :hasZ-rotation "964"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/poi_zone_aspiration
+:poi_zone_aspiration rdf:type owl:NamedIndividual ,
+                              :Poi ;
+                     :hasX-offset "1.15"@en ;
+                     :hasX-rotation "123"@en ;
+                     :hasY-offset "-1.45"@en ;
+                     :hasY-rotation "745"@en ;
+                     :hasZ-offset "0.85"@en ;
+                     :hasZ-rotation "964"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/textLabel
+:textLabel rdf:type owl:NamedIndividual ,
+                    :Predicates ;
+           :hasPrimitiveType :label ;
+           :hasScale 1 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/tracking
+:tracking rdf:type owl:NamedIndividual ,
+                   :SensorType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger1
+:trigger1 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger2
+:trigger2 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isReferingTo :action2 ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger3
+:trigger3 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isReferingTo :action3 ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger4
+:trigger4 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger5
+:trigger5 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isReferingTo :action5 ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger6
+:trigger6 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isReferingTo :action6 ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger7
+:trigger7 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger8
+:trigger8 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isReferingTo :action8 ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger9
+:trigger9 rdf:type owl:NamedIndividual ,
+                   :Trigger ;
+          :hasTriggerMode :trigger_click ;
+          :isReferingTo :action9 ;
+          :isTriggerType :triggerType_action .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/triggerType_action
+:triggerType_action rdf:type owl:NamedIndividual ,
+                             :TriggerEntityType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/triggerType_tangible
+:triggerType_tangible rdf:type owl:NamedIndividual ,
+                               :TriggerEntityType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger_click
+:trigger_click rdf:type owl:NamedIndividual ,
+                        :TriggerMode .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger_detect
+:trigger_detect rdf:type owl:NamedIndividual ,
+                         :TriggerMode .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger_sensor
+:trigger_sensor rdf:type owl:NamedIndividual ,
+                         :TriggerMode .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/trigger_voice
+:trigger_voice rdf:type owl:NamedIndividual ,
+                        :TriggerMode .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/type_action
+:type_action rdf:type owl:NamedIndividual ,
+                      :ActionType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/type_reaction
+:type_reaction rdf:type owl:NamedIndividual ,
+                        :ActionType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/type_warning
+:type_warning rdf:type owl:NamedIndividual ,
+                       :ActionType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/video
+:video rdf:type owl:NamedIndividual ,
+                :Primitives ;
+       :hasX-size "0.05"@en ;
+       :hasY-size "0.05"@en ;
+       :hasZ-size "0.05"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/viewport_action
+:viewport_action rdf:type owl:NamedIndividual ,
+                          :ViewportType ;
+                 :hasAugmentation :blinkingButton ;
+                 :hasPoi <http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology#poi_bouton_start&pause> ;
+                 :isAugmentationType :augmentation_type_action ;
+                 :isDisplayedOn :viewport_action ;
+                 :isTargeting :laserCNC .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/viewport_reaction
+:viewport_reaction rdf:type owl:NamedIndividual ,
+                            :ViewportType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/viewport_warnings
+:viewport_warnings rdf:type owl:NamedIndividual ,
+                            :ViewportType .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/ref-ontology/wp_1
+:wp_1 rdf:type owl:NamedIndividual ,
+               :Workplace ;
+      :hasOrigin :LF2LAnchor ;
+      :hasName "Lorraine Fab Living Lab" ;
+      rdfs:label "Lorraine Fab Living Lab" .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

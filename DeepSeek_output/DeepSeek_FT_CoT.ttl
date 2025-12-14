@@ -1,0 +1,952 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix ex: <http://www.semanticweb.org/lf2l/ontologies/2023/5/xrtrainingontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix ex: <http://www.semanticweb.org/lf2l/ontologies/2023/5/xrtrainingontology#> .
+
+owl:Ontology rdf:type owl:Ontology .
+
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl:NamedIndividual .
+ex:InitiateCutting rdf:type owl:NamedIndividual .
+ex:StartOperation rdf:type ex:Operation .
+ex:PowerOn rdf:type ex:Operation .
+ex:PlaceMaterial rdf:type ex:Operation .
+ex:CalibrateNozzle rdf:type ex:Operation .
+ex:SetupDesign rdf:type ex:Operation .
+ex:AdjustVacuum rdf:type ex:Operation .
+ex:InitiateCutting rdf:type ex:Operation .
+ex:StartOperation rdfs:label "Start Operation" .
+ex:PowerOn rdfs:label "Power On" .
+ex:PlaceMaterial rdfs:label "Place Material" .
+ex:CalibrateNozzle rdfs:label "Calibrate Nozzle" .
+ex:SetupDesign rdfs:label "Setup Design" .
+ex:AdjustVacuum rdfs:label "Adjust Vacuum" .
+ex:InitiateCutting rdfs:label "Initiate Cutting" .
+ex:StartOperation rdfs:comment "Operation to start the laser cutter." .
+ex:PowerOn rdfs:comment "Operation to power on the laser cutter." .
+ex:PlaceMaterial rdfs:comment "Operation to place the material on the cutting bed." .
+ex:CalibrateNozzle rdfs:comment "Operation to calibrate the nozzle." .
+ex:SetupDesign rdfs:comment "Operation to configure the design on a connected computer." .
+ex:AdjustVacuum rdfs:comment "Operation to adjust the vacuum settings." .
+ex:InitiateCutting rdfs:comment "Operation to start the cutting process." .
+ex:hasOperation ex:StartOperation .
+ex:hasOperation ex:PowerOn .
+ex:hasOperation ex:PlaceMaterial .
+ex:hasOperation ex:CalibrateNozzle .
+ex:hasOperation ex:SetupDesign .
+ex:hasOperation ex:AdjustVacuum .
+ex:hasOperation ex:InitiateCutting .
+ex:hasOperation rdf:type owl:ObjectProperty .
+ex:hasOperation rdfs:domain ex:LaserCutter .
+ex:hasOperation rdfs:range ex:Operation .
+ex:hasOperation rdfs:label "hasOperation" .
+ex:hasOperation rdfs:comment "Property to link operations to a laser cutter." .
+ex:hasMaterial ex:PlaceMaterial .
+ex:hasMaterial rdf:type owl:ObjectProperty .
+ex:hasMaterial rdfs:domain ex:LaserCutter .
+ex:hasMaterial rdfs:range ex:Material .
+ex:hasMaterial rdfs:label "hasMaterial" .
+ex:hasMaterial rdfs:comment "Property to link materials to a laser cutter." .
+ex:hasDesign ex:SetupDesign .
+ex:hasDesign rdf:type owl:ObjectProperty .
+ex:hasDesign rdfs:domain ex:LaserCutter .
+ex:hasDesign rdfs:range ex:Design .
+ex:hasDesign rdfs:label "hasDesign" .
+ex:hasDesign rdfs:comment "Property to link designs to a laser cutter." .
+ex:hasVacuum ex:AdjustVacuum .
+ex:hasVacuum rdf:type owl:ObjectProperty .
+ex:hasVacuum rdfs:domain ex:LaserCutter .
+ex:hasVacuum rdfs:range ex:VacuumSetting .
+ex:hasVacuum rdfs:label "hasVacuum" .
+ex:hasVacuum rdfs:comment "Property to link vacuum settings to a laser cutter." .
+ex:hasCalibration ex:CalibrateNozzle .
+ex:hasCalibration rdf:type owl:ObjectProperty .
+ex:hasCalibration rdfs:domain ex:LaserCutter .
+ex:hasCalibration rdfs:range ex:Calibration .
+ex:hasCalibration rdfs:label "hasCalibration" .
+ex:hasCalibration rdfs:comment "Property to link calibrations to a laser cutter." .
+ex:hasPosition ex:Position .
+ex:hasPosition rdf:type owl:ObjectProperty .
+ex:hasPosition rdfs:domain ex:LaserCutter .
+ex:hasPosition rdfs:range ex:Position .
+ex:hasPosition rdfs:label "hasPosition" .
+ex:hasPosition rdfs:comment "Property to link positions to a laser cutter." .
+ex:LaserCutter rdf:type owl:Class .
+ex:Material rdf:type owl:Class .
+ex:Design rdf:type owl:Class .
+ex:VacuumSetting rdf:type owl:Class .
+ex:Calibration rdf:type owl:Class .
+ex:Operation rdf:type owl:Class .
+ex:Position rdf:type owl:Class .
+ex:StartOperation rdf:type owl:NamedIndividual .
+ex:PowerOn rdf:type owl:NamedIndividual .
+ex:PlaceMaterial rdf:type owl:NamedIndividual .
+ex:CalibrateNozzle rdf:type owl:NamedIndividual .
+ex:SetupDesign rdf:type owl:NamedIndividual .
+ex:AdjustVacuum rdf:type owl

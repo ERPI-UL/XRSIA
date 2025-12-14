@@ -1,0 +1,109 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://www.semanticweb.org/example/ontologies/2023/10/XRTraining#> .
+@prefix schema: <http://schema.org/> .
+
+owl:Ontology rdf:type owl:Ontology ;
+    rdfs:comment "Ontology for XR training scenarios related to operating a Trotec laser cutter."@en ;
+    rdfs:label "XR Training for Trotec Laser Cutter"@en .
+
+ex:LaserCutterSystem a owl:Class ;
+    rdfs:label "Laser Cutter System"@en ;
+    rdfs:comment "Represents the Trotec laser cutter system."@en .
+
+ex:Material a owl:Class ;
+    rdfs:label "Material"@en ;
+    rdfs:comment "Represents the materials to be processed by the laser cutter."@en .
+
+ex:Position a owl:Class ;
+    rdfs:label "Position"@en ;
+    rdfs:comment "Represents the physical location on the cutting bed."@en .
+
+ex:Instruction a owl:Class ;
+    rdfs:label "Instruction"@en ;
+    rdfs:comment "Represents a step-by-step action to be performed."@en .
+
+ex:PowerOn a ex:Instruction ;
+    rdfs:label "Power On"@en ;
+    rdfs:comment "Action to power on the laser cutter."@en ;
+    ex:hasInstruction ex:powerOnInstruction .
+
+ex:powerOnInstruction a owl:NamedIndividual ;
+    rdfs:label "Power On Instruction"@en ;
+    rdfs:comment "Specific instruction to power on the laser cutter."@en .
+
+ex:PlaceMaterial a ex:Instruction ;
+    rdfs:label "Place Material"@en ;
+    rdfs:comment "Action to place material on the cutting bed."@en ;
+    ex:hasInstruction ex:placeMaterialInstruction .
+
+ex:placeMaterialInstruction a owl:NamedIndividual ;
+    rdfs:label "Place Material Instruction"@en ;
+    rdfs:comment "Specific instruction to place material on the cutting bed."@en .
+
+ex:CalibrateNozzle a ex:Instruction ;
+    rdfs:label "Calibrate Nozzle"@en ;
+    rdfs:comment "Action to calibrate the nozzle."@en ;
+    ex:hasInstruction ex:calibrateNozzleInstruction .
+
+ex:calibrateNozzleInstruction a owl:NamedIndividual ;
+    rdfs:label "Calibrate Nozzle Instruction"@en ;
+    rdfs:comment "Specific instruction to calibrate the nozzle."@en .
+
+ex:SetupDesign a ex:Instruction ;
+    rdfs:label "Setup Design"@en ;
+    rdfs:comment "Action to configure the design on the connected computer."@en ;
+    ex:hasInstruction ex:setupDesignInstruction .
+
+ex:setupDesignInstruction a owl:NamedIndividual ;
+    rdfs:label "Setup Design Instruction"@en ;
+    rdfs:comment "Specific instruction to setup the design on the connected computer."@en .
+
+ex:AdjustVacuum a ex:Instruction ;
+    rdfs:label "Adjust Vacuum"@en ;
+    rdfs:comment "Action to adjust the vacuum settings."@en ;
+    ex:hasInstruction ex:adjustVacuumInstruction .
+
+ex:adjustVacuumInstruction a owl:NamedIndividual ;
+    rdfs:label "Adjust Vacuum Instruction"@en ;
+    rdfs:comment "Specific instruction to adjust the vacuum settings."@en .
+
+ex:StartCutting a ex:Instruction ;
+    rdfs:label "Start Cutting"@en ;
+    rdfs:comment "Action to start the cutting process."@en ;
+    ex:hasInstruction ex:startCuttingInstruction .
+
+ex:startCuttingInstruction a owl:NamedIndividual ;
+    rdfs:label "Start Cutting Instruction"@en ;
+    rdfs:comment "Specific instruction to start the cutting process."@en .
+
+ex:LaserCutterSystem ex:hasInstruction ex:PowerOn ;
+    ex:hasInstruction ex:PlaceMaterial ;
+    ex:hasInstruction ex:CalibrateNozzle ;
+    ex:hasInstruction ex:SetupDesign ;
+    ex:hasInstruction ex:AdjustVacuum ;
+    ex:hasInstruction ex:StartCutting .
+
+ex:Activity a owl:Class ;
+    rdfs:label "Activity"@en ;
+    rdfs:comment "Represents an activity in the XR training scenario."@en ;
+    rdfs:subClassOf ex:Instruction .
+
+ex:Material ex:placedOn ex:Position ;
+    rdfs:label "Placed On"@en ;
+    rdfs:comment "Indicates the position on the cutting bed where the material is placed."@en .
+
+ex:Position ex:locatedAt ex:LaserCutterSystem ;
+    rdfs:label "Located At"@en ;
+    rdfs:comment "Indicates the laser cutter system where the position is located."@en .
+
+ex:Instruction ex:hasInstruction ex:Instruction ;
+    rdfs:label "Has Instruction"@en ;
+    rdfs:comment "Indicates that an instruction is part of another instruction."@en .
+
+ex:Instruction ex:isPartOf ex:Activity ;
+    rdfs:label "Is Part Of"@en ;
+    rdfs:comment "Indicates that an instruction is part of an activity."@en .

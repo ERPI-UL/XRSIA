@@ -1,0 +1,70 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://www.semanticweb.org/lf2l/ontologies/2025/4/3devo-composer-350-ontology/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+
+owl:Ontology rdf:type owl:Ontology ;
+    rdfs:comment "Ontology for training students to safely operate a Trotec laser cutter."@en ;
+    rdfs:label "LaserCutterTrainingOntology"@en .
+
+ex:LaserCutterTraining rdf:type owl:Class ;
+    rdfs:label "Laser Cutter Training"@en ;
+    rdfs:comment "Main training activity for operating a Trotec laser cutter."@en .
+
+ex:instruction_power_on rdf:type owl:NamedIndividual ;
+    rdfs:label "Power On the Laser Cutter"@en ;
+    rdfs:comment "Students will learn to power on the laser cutter safely."@en ;
+    rdfs:domain ex:LaserCutterTraining ;
+    rdfs:range ex:Instruction .
+
+ex:instruction_position_material rdf:type owl:NamedIndividual ;
+    rdfs:label "Position Materials on the Cutting Bed"@en ;
+    rdfs:comment "Students will learn to position materials on the cutting bed."@en ;
+    rdfs:domain ex:LaserCutterTraining ;
+    rdfs:range ex:Instruction .
+
+ex:instruction_calibrate_nozzle rdf:type owl:NamedIndividual ;
+    rdfs:label "Calibrate the Nozzle"@en ;
+    rdfs:comment "Students will learn to calibrate the nozzle for precise cutting."@en ;
+    rdfs:domain ex:LaserCutterTraining ;
+    rdfs:range ex:Instruction .
+
+ex:instruction_setup_design rdf:type owl:NamedIndividual ;
+    rdfs:label "Setup Design on a Connected Computer"@en ;
+    rdfs:comment "Students will learn to set up designs on a connected computer."@en ;
+    rdfs:domain ex:LaserCutterTraining ;
+    rdfs:range ex:Instruction .
+
+ex:instruction_adjust_vacuum rdf:type owl:NamedIndividual ;
+    rdfs:label "Adjust Vacuum Settings"@en ;
+    rdfs:comment "Students will learn to adjust vacuum settings for optimal material engagement."@en ;
+    rdfs:domain ex:LaserCutterTraining ;
+    rdfs:range ex:Instruction .
+
+ex:instruction_start_cutting rdf:type owl:NamedIndividual ;
+    rdfs:label "Start the Cutting Process"@en ;
+    rdfs:comment "Students will learn to safely start the cutting process."@en ;
+    rdfs:domain ex:LaserCutterTraining ;
+    rdfs:range ex:Instruction .
+
+ex:AugmentationEffect rdf:type owl:Class ;
+    rdfs:label "Augmentation Effect"@en ;
+    rdfs:comment "Visual indicators to guide users through the training."@en .
+
+ex:visual_indicator rdf:type owl:NamedIndividual ;
+    rdfs:label "Visual Indicator"@en ;
+    rdfs:comment "Generic visual indicator for guidance."@en ;
+    rdfs:domain ex:AugmentationEffect ;
+    rdfs:range ex:Instruction .
+
+ex:LaserCutterTraining ex:instruction_power_on ex:instruction_power_on ;
+    ex:instruction_position_material ex:instruction_position_material ;
+    ex:instruction_calibrate_nozzle ex:instruction_calibrate_nozzle ;
+    ex:instruction_setup_design ex:instruction_setup_design ;
+    ex:instruction_adjust_vacuum ex:instruction_adjust_vacuum ;
+    ex:instruction_start_cutting ex:instruction_start_cutting .

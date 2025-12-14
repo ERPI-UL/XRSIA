@@ -1,0 +1,1971 @@
+1. @prefix : <http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/> .
+        2. @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        3. @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+        4. @prefix xml: <http://www.w3.org/XML/1998/namespace> .
+        5. @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        6. @base <http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/> .
+        7. <http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology> rdf:type owl:Ontology .
+
+
+###  Classes
+8. :Action rdf:type owl:Class ;
+           rdfs:label "Action"@en .
+
+9. :Activate rdf:type owl:Class ;
+           rdfs:label "Activate"@en .
+
+10. :Deactivates rdf:type owl:Class ;
+              rdfs:label "Deactivates"@en .
+
+11. :Instruction rdf:type owl:Class ;
+                rdfs:label "Instruction"@en .
+
+12. :Predicates rdf:type owl:Class ;
+               rdfs:label "Predicates"@en .
+
+13. :Trigger rdf:type owl:Class ;
+            rdfs:label "Trigger"@en .
+
+14. :Warnings rdf:type owl:Class ;
+             rdfs:label "Warnings"@en .
+
+
+###  Object Properties
+15. :hasActionType rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Action ;
+                   rdfs:range :Trigger ;
+                   rdfs:comment "Specify the type of the action it is associated with"@en ;
+                   rdfs:label "hasActionType"@en .
+
+16. :hasAugmentation rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Action ;
+                    rdfs:range :Augmentation ;
+                    rdfs:comment "Reference to a specific augmentation definition"@en ;
+                    rdfs:label "hasAugmentation"@en .
+
+17. :hasInstruction rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Trigger ;
+                    rdfs:range :Instruction ;
+                    rdfs:comment "Instruction to be displayed to the user"@en ;
+                    rdfs:label "hasInstruction"@en .
+
+18. :hasPoi rdf:type owl:ObjectProperty ;
+           rdfs:domain :Trigger ;
+           rdfs:range :Predicates ;
+           rdfs:comment "Specify which 3D objects in the workplace model should trigger the action"@en ;
+           rdfs:label "hasPoi"@en .
+
+19. :hasScale rdf:type owl:ObjectProperty ;
+             rdfs:domain :Primitives ;
+             rdfs:range xsd:float ;
+             rdfs:comment "Size of the primitive"@en ;
+             rdfs:label "hasScale"@en .
+
+20. :hasTarget rdf:type owl:ObjectProperty ;
+              rdfs:domain :Warnings ;
+              rdfs:range :Predicates ;
+              rdfs:comment "Specify which workplace objects the warning is relevant to"@en ;
+              rdfs:label "hasTarget"@en .
+
+21. :hasText rdf:type owl:ObjectProperty ;
+            rdfs:domain [ rdf:type owl:Class ;
+                          owl:unionOf ( :Activate
+                                        :Deactivates
+                                        :Warnings
+                                      )
+                        ] ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The textual content of the message"@en ;
+            rdfs:label "hasText"@en .
+
+22. :hasType rdf:type owl:ObjectProperty ;
+            rdfs:domain :Messages ;
+            rdfs:range :MessageType ;
+            rdfs:comment "Type of the message"@en ;
+            rdfs:label "hasType"@en .
+
+23. :isActionType rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Trigger ;
+                  rdfs:range :ActionType ;
+                  rdfs:comment "Specify the type of action it is associated with"@en ;
+                  rdfs:label "isActionType"@en .
+
+24. :isDisplayedOn rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Messages ;
+                  rdfs:range :ViewportType ;
+                  rdfs:comment "Specify on which viewport type the message should be displayed"@en ;
+                  rdfs:label "isDisplayedOn"@en .
+
+25. :isReferingTo rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Action ;
+                  rdfs:range :Things ;
+                  rdfs:comment "IRI of the thing that the action is referring to"@en ;
+                  rdfs:label "isReferingTo"@en .
+
+26. :isTriggeredBy rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Action ;
+                  rdfs:range :Trigger ;
+                  rdfs:comment "Specify which trigger should activate the action"@en ;
+                  rdfs:label "isTriggeredBy"@en .
+
+
+###  Data Properties
+27. :hasMbox rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Persons ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Email address of the person"@en ;
+            rdfs:label "hasMbox"@en .
+
+28. :hasName rdf:type owl:DatatypeProperty ;
+            rdfs:domain [ rdf:type owl:Class ;
+                          owl:unionOf ( :Action
+                                        :ActionType
+                                        :Apps
+                                        :Devices
+                                        :Persons
+                                        :Places
+                                        :Things
+                                        :Workplace
+                                      )
+                        ] ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Name of the entity"@en ;
+            rdfs:label "hasName"@en .
+
+29. :hasPassword rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Sensors ;
+                rdfs:range xsd:string ;
+                rdfs:comment "Password for the sensor"@en ;
+                rdfs:label "hasPassword"@en .
+
+30. :hasUsername rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Sensors ;
+                rdfs:range xsd:string ;
+                rdfs:comment "Username for the sensor"@en ;
+                rdfs:label "hasUsername"@en .
+
+
+###  Individuals
+31. :Action1 rdf:type owl:NamedIndividual ,
+                      :Action ;
+             :hasAugmentation :Augmentation1 ;
+             :isTriggeredBy :Trigger1 ;
+             :isReferingTo :TrotecLaserCutter ;
+             :hasActionType :Activate ;
+             :hasInstruction :Instruction1 ;
+             :hasPoi :poi_power_button ;
+             :hasScale 1 .
+
+32. :Action2 rdf:type owl:NamedIndividual ,
+                      :Action ;
+             :hasAugmentation :Augmentation2 ;
+             :isTriggeredBy :Trigger2 ;
+             :isReferingTo :TrotecLaserCutter ;
+             :hasActionType :Activate ;
+             :hasInstruction :Instruction2 ;
+             :hasPoi :poi_material_placement ;
+             :hasScale 1 .
+
+33. :Action3 rdf:type owl:NamedIndividual ,
+                      :Action ;
+             :hasAugmentation :Augmentation3 ;
+             :isTriggeredBy :Trigger3 ;
+             :isReferingTo :TrotecLaserCutter ;
+             :hasActionType :Activate ;
+             :hasInstruction :Instruction3 ;
+             :hasPoi :poi_nozzle ;
+             :hasScale 1 .
+
+34. :Action4 rdf:type owl:NamedIndividual ,
+                      :Action ;
+             :hasAugmentation :Augmentation4 ;
+             :isTriggeredBy :Trigger4 ;
+             :isReferingTo :TrotecLaserCutter ;
+             :hasActionType :Activate ;
+             :hasInstruction :Instruction4 ;
+             :hasPoi :poi_design_setup ;
+             :hasScale 1 .
+
+35. :Action5 rdf:type owl:NamedIndividual ,
+                      :Action ;
+             :hasAugmentation :Augmentation5 ;
+             :isTriggeredBy :Trigger5 ;
+             :isReferingTo :TrotecLaserCutter ;
+             :hasActionType :Activate ;
+             :hasInstruction :Instruction5 ;
+             :hasPoi :poi_vacuum_adjustment ;
+             :hasScale 1 .
+
+36. :Activate1 rdf:type owl:NamedIndividual ,
+                        :Activate ;
+               :hasText "Press and hold the power button for 3 seconds" ;
+               :hasType :InstructionType ;
+               :isDisplayedOn :viewport_action ;
+               :hasScale 1 .
+
+37. :Activate2 rdf:type owl:NamedIndividual ,
+                        :Activate ;
+               :hasText "Place the material on the cutting bed and secure it with clamps" ;
+               :hasType :InstructionType ;
+               :isDisplayedOn :viewport_action ;
+               :hasScale 1 .
+
+38. :Activate3 rdf:type owl:NamedIndividual ,
+                        :Activate ;
+               :hasText "Adjust the laser nozzle to the correct height and focus" ;
+               :hasType :InstructionType ;
+               :isDisplayedOn :viewport_action ;
+               :hasScale 1 .
+
+39. :Activate4 rdf:type owl:NamedIndividual ,
+                        :Activate ;
+               :hasText "Load your design file onto the connected computer and select the correct settings" ;
+               :hasType :InstructionType ;
+               :isDisplayedOn :viewport_action ;
+               :hasScale 1 .
+
+40. :Activate5 rdf:type owl:NamedIndividual ,
+                        :Activate ;
+               :hasText "Turn the vacuum dial to the appropriate setting for your material" ;
+               :hasType :InstructionType ;
+               :isDisplayedOn :viewport_action ;
+               :hasScale 1 .
+
+41. :Augmentation1 rdf:type owl:NamedIndividual ,
+                           :Augmentation ;
+                  :hasPrimitive :primitive_arrow ;
+                  :hasScale 1 ;
+                  :hasTarget :poi_power_button ;
+                  :hasX-offset 0 ;
+                  :hasY-offset 0 ;
+                  :hasZ-offset 0 .
+
+42. :Augmentation2 rdf:type owl:NamedIndividual ,
+                           :Augmentation ;
+                  :hasPrimitive :primitive_arrow ;
+                  :hasScale 1 ;
+                  :hasTarget :poi_material_placement ;
+                  :hasX-offset 0 ;
+                  :hasY-offset 0 ;
+                  :hasZ-offset 0 .
+
+43. :Augmentation3 rdf:type owl:NamedIndividual ,
+                           :Augmentation ;
+                  :hasPrimitive :primitive_arrow ;
+                  :hasScale 1 ;
+                  :hasTarget :poi_nozzle ;
+                  :hasX-offset 0 ;
+                  :hasY-offset 0 ;
+                  :hasZ-offset 0 .
+
+44. :Augmentation4 rdf:type owl:NamedIndividual ,
+                           :Augmentation ;
+                  :hasPrimitive :primitive_arrow ;
+                  :hasScale 1 ;
+                  :hasTarget :poi_design_setup ;
+                  :hasX-offset 0 ;
+                  :hasY-offset 0 ;
+                  :hasZ-offset 0 .
+
+45. :Augmentation5 rdf:type owl:NamedIndividual ,
+                           :Augmentation ;
+                  :hasPrimitive :primitive_arrow ;
+                  :hasScale 1 ;
+                  :hasTarget :poi_vacuum_adjustment ;
+                  :hasX-offset 0 ;
+                  :hasY-offset 0 ;
+                  :hasZ-offset 0 .
+
+46. :Deactivates1 rdf:type owl:NamedIndividual ,
+                           :Deactivates ;
+                  :hasText "The laser cutter is now powered off" ;
+                  :hasType :InstructionType ;
+                  :isDisplayedOn :viewport_action ;
+                  :hasScale 1 .
+
+47. :Deactivates2 rdf:type owl:NamedIndividual ,
+                           :Deactivates ;
+                  :hasText "The material has been securely placed on the cutting bed" ;
+                  :hasType :InstructionType ;
+                  :isDisplayedOn :viewport_action ;
+                  :hasScale 1 .
+
+48. :Deactivates3 rdf:type owl:NamedIndividual ,
+                           :Deactivates ;
+                  :hasText "The laser nozzle is correctly positioned and focused" ;
+                  :hasType :InstructionType ;
+                  :isDisplayedOn :viewport_action ;
+                  :hasScale 1 .
+
+49. :Deactivates4 rdf:type owl:NamedIndividual ,
+                           :Deactivates ;
+                  :hasText "Your design is loaded and the correct settings are selected" ;
+                  :hasType :InstructionType ;
+                  :isDisplayedOn :viewport_action ;
+                  :hasScale 1 .
+
+50. :Deactivates5 rdf:type owl:NamedIndividual ,
+                           :Deactivates ;
+                  :hasText "The vacuum is set to the appropriate level for your material" ;
+                  :hasType :InstructionType ;
+                  :isDisplayedOn :viewport_action ;
+                  :hasScale 1 .
+
+51. :Instruction1 rdf:type owl:NamedIndividual ,
+                           :Instruction ;
+                  :hasDescription "Press and hold the power button for 3 seconds to turn on the laser cutter" ;
+                  :hasTitle "Power on the laser cutter" .
+
+52. :Instruction2 rdf:type owl:NamedIndividual ,
+                           :Instruction ;
+                  :hasDescription "Place the material on the cutting bed and secure it with clamps" ;
+                  :hasTitle "Secure material on the cutting bed" .
+
+53. :Instruction3 rdf:type owl:NamedIndividual ,
+                           :Instruction ;
+                  :hasDescription "Adjust the laser nozzle to the correct height and focus for your material" ;
+                  :hasTitle "Calibrate the laser nozzle" .
+
+54. :Instruction4 rdf:type owl:NamedIndividual ,
+                           :Instruction ;
+                  :hasDescription "Load your design file onto the connected computer and select the correct settings" ;
+                  :hasTitle "Set up your design on the computer" .
+
+55. :Instruction5 rdf:type owl:NamedIndividual ,
+                           :Instruction ;
+                  :hasDescription "Turn the vacuum dial to the appropriate setting for your material" ;
+                  :hasTitle "Adjust the vacuum settings" .
+
+56. :poi_power_button rdf:type owl:NamedIndividual ,
+                               :Predicates ;
+                      :hasX-offset 0.5 ;
+                      :hasY-offset 0.5 ;
+                      :hasZ-offset 0.5 .
+
+57. :poi_material_placement rdf:type owl:NamedIndividual ,
+                                      :Predicates ;
+                             :hasX-offset 0.5 ;
+                             :hasY-offset 0.5 ;
+                             :hasZ-offset 0.5 .
+
+58. :poi_nozzle rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasX-offset 0.5 ;
+                :hasY-offset 0.5 ;
+                :hasZ-offset 0.5 .
+
+59. :poi_design_setup rdf:type owl:NamedIndividual ,
+                               :Predicates ;
+                      :hasX-offset 0.5 ;
+                      :hasY-offset 0.5 ;
+                      :hasZ-offset 0.5 .
+
+60. :poi_vacuum_adjustment rdf:type owl:NamedIndividual ,
+                                      :Predicates ;
+                             :hasX-offset 0.5 ;
+                             :hasY-offset 0.5 ;
+                             :hasZ-offset 0.5 .
+
+61. :primitive_arrow rdf:type owl:NamedIndividual ,
+                             :Primitives .
+
+62. :Trigger1 rdf:type owl:NamedIndividual ,
+                      :Trigger ;
+             :isActionType :activate ;
+             :hasInstruction :Instruction1 ;
+             :hasPoi :poi_power_button .
+
+63. :Trigger2 rdf:type owl:NamedIndividual ,
+                      :Trigger ;
+             :isActionType :activate ;
+             :hasInstruction :Instruction2 ;
+             :hasPoi :poi_material_placement .
+
+64. :Trigger3 rdf:type owl:NamedIndividual ,
+                      :Trigger ;
+             :isActionType :activate ;
+             :hasInstruction :Instruction3 ;
+             :hasPoi :poi_nozzle .
+
+65. :Trigger4 rdf:type owl:NamedIndividual ,
+                      :Trigger ;
+             :isActionType :activate ;
+             :hasInstruction :Instruction4 ;
+             :hasPoi :poi_design_setup .
+
+66. :Trigger5 rdf:type owl:NamedIndividual ,
+                      :Trigger ;
+             :isActionType :activate ;
+             :hasInstruction :Instruction5 ;
+             :hasPoi :poi_vacuum_adjustment .
+
+67. :viewport_action rdf:type owl:NamedIndividual ,
+                              :ViewportType .
+
+68. :viewport_warning rdf:type owl:NamedIndividual ,
+                               :ViewportType .
+
+69. :viewport_workplace rdf:type owl:NamedIndividual ,
+                                  :ViewportType .
+
+
+###  Data Individuals
+70. :TrotecLaserCutter rdf:type owl:NamedIndividual ,
+                                :Things ;
+                       :hasName "Trotec Laser Cutter" ;
+                       :hasScale 1 .
+
+
+###  Other things
+71. :activate rdf:type owl:NamedIndividual ,
+                      :ActionType .
+
+72. :activate1 rdf:type owl:NamedIndividual ,
+                        :ActionType .
+
+73. :activate2 rdf:type owl:NamedIndividual ,
+                        :ActionType .
+
+74. :activate3 rdf:type owl:NamedIndividual ,
+                        :ActionType .
+
+75. :activate4 rdf:type owl:NamedIndividual ,
+                        :ActionType .
+
+76. :activate5 rdf:type owl:NamedIndividual ,
+                        :ActionType .
+
+77. :deactivates rdf:type owl:NamedIndividual ,
+                         :ActionType .
+
+78. :deactivates1 rdf:type owl:NamedIndividual ,
+                           :ActionType .
+
+79. :deactivates2 rdf:type owl:NamedIndividual ,
+                           :ActionType .
+
+80. :deactivates3 rdf:type owl:NamedIndividual ,
+                           :ActionType .
+
+81. :deactivates4 rdf:type owl:NamedIndividual ,
+                           :ActionType .
+
+82. :deactivates5 rdf:type owl:NamedIndividual ,
+                           :ActionType .
+
+83. :instruction rdf:type owl:NamedIndividual ,
+                         :MessageType .
+
+84. :instruction1 rdf:type owl:NamedIndividual ,
+                           :MessageType .
+
+85. :instruction2 rdf:type owl:NamedIndividual ,
+                           :MessageType .
+
+86. :instruction3 rdf:type owl:NamedIndividual ,
+                           :MessageType .
+
+87. :instruction4 rdf:type owl:NamedIndividual ,
+                           :MessageType .
+
+88. :instruction5 rdf:type owl:NamedIndividual ,
+                           :MessageType .
+
+89. :warning rdf:type owl:NamedIndividual ,
+                     :MessageType .
+
+90. :viewport rdf:type owl:NamedIndividual ,
+                      :ViewportType .
+
+91. :viewport_action rdf:type owl:NamedIndividual ,
+                              :ViewportType .
+
+92. :viewport_warning rdf:type owl:NamedIndividual ,
+                               :ViewportType .
+
+93. :viewport_workplace rdf:type owl:NamedIndividual ,
+                                  :ViewportType .
+
+
+###  Annotations
+94. :annotation1 rdf:type owl:NamedIndividual ,
+                          :Annotation ;
+                 :hasBodyValue "This is a comment for the power button" ;
+                 :hasTarget :poi_power_button ;
+                 :hasType "http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasComment" .
+
+95. :annotation2 rdf:type owl:NamedIndividual ,
+                          :Annotation ;
+                 :hasBodyValue "This is a comment for the material placement area" ;
+                 :hasTarget :poi_material_placement ;
+                 :hasType "http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasComment" .
+
+96. :annotation3 rdf:type owl:NamedIndividual ,
+                          :Annotation ;
+                 :hasBodyValue "This is a comment for the laser nozzle" ;
+                 :hasTarget :poi_nozzle ;
+                 :hasType "http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasComment" .
+
+97. :annotation4 rdf:type owl:NamedIndividual ,
+                          :Annotation ;
+                 :hasBodyValue "This is a comment for the design setup interface" ;
+                 :hasTarget :poi_design_setup ;
+                 :hasType "http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasComment" .
+
+98. :annotation5 rdf:type owl:NamedIndividual ,
+                          :Annotation ;
+                 :hasBodyValue "This is a comment for the vacuum adjustment dial" ;
+                 :hasTarget :poi_vacuum_adjustment ;
+                 :hasType "http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasComment" .
+
+
+###  Augmentation
+99. :Augmentation rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasX-offset 0 ;
+                :hasY-offset 0 ;
+                :hasZ-offset 0 .
+
+
+###  Primitives
+100. :primitive_arrow rdf:type owl:NamedIndividual ,
+                               :Primitives .
+
+
+###  ViewportType
+101. :viewport_action rdf:type owl:NamedIndividual ,
+                              :ViewportType .
+
+102. :viewport_warning rdf:type owl:NamedIndividual ,
+                               :ViewportType .
+
+103. :viewport_workplace rdf:type owl:NamedIndividual ,
+                                  :ViewportType .
+
+
+###  Workplace
+104. :workplace1 rdf:type owl:NamedIndividual ,
+                         :Workplace ;
+                :hasName "Trotec Laser Cutter Workplace" .
+
+
+###  Things
+105. :TrotecLaserCutter rdf:type owl:NamedIndividual ,
+                                :Things ;
+                       :hasName "Trotec Laser Cutter" ;
+                       :hasScale 1 .
+
+
+###  Trigger
+106. :Trigger rdf:type owl:NamedIndividual ,
+                     :Predicates ;
+            :hasX-offset 0 ;
+            :hasY-offset 0 ;
+            :hasZ-offset 0 .
+
+
+###  Warnings
+107. :Warnings rdf:type owl:NamedIndividual ,
+                      :Predicates ;
+             :hasX-offset 0 ;
+             :hasY-offset 0 ;
+             :hasZ-offset 0 .
+
+
+###  ActionType
+108. :activate rdf:type owl:NamedIndividual ,
+                      :ActionType .
+
+109. :deactivates rdf:type owl:NamedIndividual ,
+                         :ActionType .
+
+
+###  MessageType
+110. :instruction rdf:type owl:NamedIndividual ,
+                         :MessageType .
+
+111. :warning rdf:type owl:NamedIndividual ,
+                     :MessageType .
+
+
+###  OWL Individuals
+112. :hasScale rdf:type owl:NamedIndividual ,
+                      :XSDType ;
+             :hasValue "float" .
+
+
+###  XSDType
+113. :XSDType rdf:type owl:NamedIndividual ,
+                     :DataType ;
+            :hasName "xsd" .
+
+
+###  rdfs:label
+114. rdfs:label rdf:type owl:NamedIndividual ,
+                       :Predicates ;
+              :hasX-offset 0 ;
+              :hasY-offset 0 ;
+              :hasZ-offset 0 .
+
+
+###  rdfs:comment
+115. rdfs:comment rdf:type owl:NamedIndividual ,
+                          :Predicates ;
+                 :hasX-offset 0 ;
+                 :hasY-offset 0 ;
+                 :hasZ-offset 0 .
+
+
+###  rdfs:domain
+116. rdfs:domain rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasX-offset 0 ;
+                :hasY-offset 0 ;
+                :hasZ-offset 0 .
+
+
+###  rdfs:range
+117. rdfs:range rdf:type owl:NamedIndividual ,
+                        :Predicates ;
+               :hasX-offset 0 ;
+               :hasY-offset 0 ;
+               :hasZ-offset 0 .
+
+
+###  owl:ObjectProperty
+118. owl:ObjectProperty rdf:type owl:NamedIndividual ,
+                                 :Things ;
+                        :hasName "ObjectProperty" .
+
+
+###  owl:DatatypeProperty
+119. owl:DatatypeProperty rdf:type owl:NamedIndividual ,
+                                  :Things ;
+                         :hasName "DatatypeProperty" .
+
+
+###  owl:AnnotationProperty
+120. owl:AnnotationProperty rdf:type owl:NamedIndividual ,
+                                      :Things ;
+                             :hasName "AnnotationProperty" .
+
+
+###  owl:Ontology
+121. owl:Ontology rdf:type owl:NamedIndividual ,
+                         :Things ;
+                :hasName "Ontology" .
+
+
+###  owl:Class
+122. owl:Class rdf:type owl:NamedIndividual ,
+                      :Things ;
+             :hasName "Class" .
+
+
+###  owl:Individual
+123. owl:Individual rdf:type owl:NamedIndividual ,
+                         :Things ;
+                :hasName "Individual" .
+
+
+###  owl:DataType
+124. owl:DataType rdf:type owl:NamedIndividual ,
+                          :Things ;
+                 :hasName "DataType" .
+
+
+###  owl:Object
+125. owl:Object rdf:type owl:NamedIndividual ,
+                        :Things ;
+               :hasName "Object" .
+
+
+###  owl:Pojo
+126. owl:Pojo rdf:type owl:NamedIndividual ,
+                     :Things ;
+            :hasName "Pojo" .
+
+
+###  owl:Primitive
+127. owl:Primitive rdf:type owl:NamedIndividual ,
+                          :Things ;
+                 :hasName "Primitive" .
+
+
+###  owl:Action
+128. owl:Action rdf:type owl:NamedIndividual ,
+                        :Things ;
+               :hasName "Action" .
+
+
+###  owl:Trigger
+129. owl:Trigger rdf:type owl:NamedIndividual ,
+                         :Things ;
+                :hasName "Trigger" .
+
+
+###  owl:SensorType
+130. owl:SensorType rdf:type owl:NamedIndividual ,
+                            :Things ;
+                   :hasName "SensorType" .
+
+
+###  owl:Things
+131. owl:Things rdf:type owl:NamedIndividual ,
+                         :Things ;
+                :hasName "Things" .
+
+
+###  owl:TriggerMode
+132. owl:TriggerMode rdf:type owl:NamedIndividual ,
+                             :Things ;
+                    :hasName "TriggerMode" .
+
+
+###  owl:ViewportType
+133. owl:ViewportType rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "ViewportType" .
+
+
+###  owl:WorkplaceType
+134. owl:WorkplaceType rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "WorkplaceType" .
+
+
+###  xsd:integer
+135. xsd:integer rdf:type owl:NamedIndividual ,
+                         :XSDType ;
+                :hasName "integer" .
+
+
+###  xsd:float
+136. xsd:float rdf:type owl:NamedIndividual ,
+                       :XSDType ;
+              :hasName "float" .
+
+
+###  xsd:string
+137. xsd:string rdf:type owl:NamedIndividual ,
+                        :XSDType ;
+               :hasName "string" .
+
+
+###  xsd:boolean
+138. xsd:boolean rdf:type owl:NamedIndividual ,
+                         :XSDType ;
+                :hasName "boolean" .
+
+
+###  xsd:dateTime
+139. xsd:dateTime rdf:type owl:NamedIndividual ,
+                          :XSDType ;
+                 :hasName "dateTime" .
+
+
+###  xsd:decimal
+140. xsd:decimal rdf:type owl:NamedIndividual ,
+                         :XSDType ;
+                :hasName "decimal" .
+
+
+###  XSDType
+141. XSDType rdf:type owl:NamedIndividual ,
+                     :Things ;
+            :hasName "XSDType" .
+
+
+###  rdf:type
+142. rdf:type rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasX-offset 0 ;
+                :hasY-offset 0 ;
+                :hasZ-offset 0 .
+
+
+###  rdfs:range
+143. rdfs:range rdf:type owl:NamedIndividual ,
+                        :Predicates ;
+               :hasX-offset 0 ;
+               :hasY-offset 0 ;
+               :hasZ-offset 0 .
+
+
+###  rdfs:domain
+144. rdfs:domain rdf:type owl:NamedIndividual ,
+                         :Predicates ;
+                :hasX-offset 0 ;
+                :hasY-offset 0 ;
+                :hasZ-offset 0 .
+
+
+###  rdfs:comment
+145. rdfs:comment rdf:type owl:NamedIndividual ,
+                          :Predicates ;
+                 :hasX-offset 0 ;
+                 :hasY-offset 0 ;
+                 :hasZ-offset 0 .
+
+
+###  rdfs:label
+146. rdfs:label rdf:type owl:NamedIndividual ,
+                       :Predicates ;
+              :hasX-offset 0 ;
+              :hasY-offset 0 ;
+              :hasZ-offset 0 .
+
+
+###  rdfs:class
+147. rdfs:class rdf:type owl:NamedIndividual ,
+                      :Things ;
+             :hasName "Class" .
+
+
+###  rdfs:datatype
+148. rdfs:datatype rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "datatype" .
+
+
+###  rdfs:literals
+149. rdfs:literals rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "literals" .
+
+
+###  rdfs:resource
+150. rdfs:resource rdf:type owl:NamedIndividual ,
+                          :Things ;
+                 :hasName "resource" .
+
+
+###  rdfs:range
+151. rdfs:range rdf:type owl:NamedIndividual ,
+                        :Things ;
+               :hasName "range" .
+
+
+###  rdfs:domain
+152. rdfs:domain rdf:type owl:NamedIndividual ,
+                         :Things ;
+                :hasName "domain" .
+
+
+###  rdfs:comment
+153. rdfs:comment rdf:type owl:NamedIndividual ,
+                          :Things ;
+                 :hasName "comment" .
+
+
+###  rdfs:label
+154. rdfs:label rdf:type owl:NamedIndividual ,
+                       :Things ;
+              :hasName "label" .
+
+
+###  rdfs:subClassOf
+155. rdfs:subClassOf rdf:type owl:NamedIndividual ,
+                             :Things ;
+                    :hasName "subClassOf" .
+
+
+###  rdfs:subPropertyOf
+156. rdfs:subPropertyOf rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "subPropertyOf" .
+
+
+###  rdfs:substitute
+157. rdfs:substitute rdf:type owl:NamedIndividual ,
+                             :Things ;
+                    :hasName "substitute" .
+
+
+###  rdfs:seeAlso
+158. rdfs:seeAlso rdf:type owl:NamedIndividual ,
+                          :Things ;
+                 :hasName "seeAlso" .
+
+
+###  rdfs:isDefinedBy
+159. rdfs:isDefinedBy rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isDefinedBy" .
+
+
+###  rdfs:isReferingTo
+160. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isTargeting
+161. rdfs:isTargeting rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isTargeting" .
+
+
+###  rdfs:isTriggeredBy
+162. rdfs:isTriggeredBy rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isTriggeredBy" .
+
+
+###  rdfs:isDisplayedOn
+163. rdfs:isDisplayedOn rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isDisplayedOn" .
+
+
+###  rdfs:hasScale
+164. rdfs:hasScale rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasScale" .
+
+
+###  rdfs:hasTarget
+165. rdfs:hasTarget rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasTarget" .
+
+
+###  rdfs:hasType
+166. rdfs:hasType rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasType" .
+
+
+###  rdfs:hasAugmentation
+167. rdfs:hasAugmentation rdf:type owl:NamedIndividual ,
+                                  :Things ;
+                         :hasName "hasAugmentation" .
+
+
+###  rdfs:hasInstruction
+168. rdfs:hasInstruction rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasInstruction" .
+
+
+###  rdfs:hasPoi
+169. rdfs:hasPoi rdf:type owl:NamedIndividual ,
+                         :Things ;
+                :hasName "hasPoi" .
+
+
+###  rdfs:hasPrimitive
+170. rdfs:hasPrimitive rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasPrimitive" .
+
+
+###  rdfs:hasX-offset
+171. rdfs:hasX-offset rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasX-offset" .
+
+
+###  rdfs:hasY-offset
+172. rdfs:hasY-offset rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasY-offset" .
+
+
+###  rdfs:hasZ-offset
+173. rdfs:hasZ-offset rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasZ-offset" .
+
+
+###  rdfs:hasMbox
+174. rdfs:hasMbox rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasMbox" .
+
+
+###  rdfs:hasPassword
+175. rdfs:hasPassword rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasPassword" .
+
+
+###  rdfs:hasUsername
+176. rdfs:hasUsername rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasUsername" .
+
+
+###  rdfs:hasLanguage
+177. rdfs:hasLanguage rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasLanguage" .
+
+
+###  rdfs:hasOrigin
+178. rdfs:hasOrigin rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasOrigin" .
+
+
+###  rdfs:hasTime
+179. rdfs:hasTime rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasTime" .
+
+
+###  rdfs:hasMediaURL
+180. rdfs:hasMediaURL rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasMediaURL" .
+
+
+###  rdfs:hasMimeType
+181. rdfs:hasMimeType rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasMimeType" .
+
+
+###  rdfs:hasName
+182. rdfs:hasName rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasName" .
+
+
+###  rdfs:hasScale
+183. rdfs:hasScale rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasScale" .
+
+
+###  rdfs:hasTarget
+184. rdfs:hasTarget rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasTarget" .
+
+
+###  rdfs:hasType
+185. rdfs:hasType rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasType" .
+
+
+###  rdfs:hasActionType
+186. rdfs:hasActionType rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasActionType" .
+
+
+###  rdfs:hasActionMode
+187. rdfs:hasActionMode rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasActionMode" .
+
+
+###  rdfs:hasDetactablesType
+188. rdfs:hasDetactablesType rdf:type owl:NamedIndividual ,
+                                      :Things ;
+                             :hasName "hasDetactablesType" .
+
+
+###  rdfs:hasPoiType
+189. rdfs:hasPoiType rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasPoiType" .
+
+
+###  rdfs:hasPrimitiveType
+190. rdfs:hasPrimitiveType rdf:type owl:NamedIndividual ,
+                                      :Things ;
+                             :hasName "hasPrimitiveType" .
+
+
+###  rdfs:hasSymbol
+191. rdfs:hasSymbol rdf:type owl:NamedIndividual ,
+                           :Things ;
+                  :hasName "hasSymbol" .
+
+
+###  rdfs:hasSymbolMode
+192. rdfs:hasSymbolMode rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasSymbolMode" .
+
+
+###  rdfs:hasSymbolType
+193. rdfs:hasSymbolType rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "hasSymbolType" .
+
+
+###  rdfs:hasViewportType
+194. rdfs:hasViewportType rdf:type owl:NamedIndividual ,
+                                      :Things ;
+                             :hasName "hasViewportType" .
+
+
+###  rdfs:hasWorkplaceType
+195. rdfs:hasWorkplaceType rdf:type owl:NamedIndividual ,
+                                      :Things ;
+                             :hasName "hasWorkplaceType" .
+
+
+###  rdfs:isActivating
+196. rdfs:isActivating rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isActivating" .
+
+
+###  rdfs:isAugmentationType
+197. rdfs:isAugmentationType rdf:type owl:NamedIndividual ,
+                                      :Things ;
+                             :hasName "isAugmentationType" .
+
+
+###  rdfs:isDisplayedOn
+198. rdfs:isDisplayedOn rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isDisplayedOn" .
+
+
+###  rdfs:isTriggeredBy
+199. rdfs:isTriggeredBy rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isTriggeredBy" .
+
+
+###  rdfs:isTriggering
+200. rdfs:isTriggering rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isTriggering" .
+
+
+###  rdfs:isTargeting
+201. rdfs:isTargeting rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isTargeting" .
+
+
+###  rdfs:isTrackedBy
+202. rdfs:isTrackedBy rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isTrackedBy" .
+
+
+###  rdfs:isReferingTo
+203. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+204. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+205. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+206. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+207. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+208. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+209. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+210. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+211. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+212. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+213. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+214. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+215. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+216. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+217. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+218. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+219. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+220. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+221. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+222. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+223. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+224. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+225. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+226. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+227. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+228. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+229. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+230. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+231. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+232. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+233. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+234. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+235. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+236. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+237. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+238. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+239. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+240. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+241. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+242. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+243. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+244. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+245. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+246. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+247. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+248. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+249. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+250. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+251. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+252. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+253. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+254. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+255. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+256. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+257. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+258. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+259. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+260. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+261. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+262. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+263. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+264. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+265. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+266. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+267. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+268. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+269. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+270. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+271. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+272. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+273. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+274. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+275. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+276. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+277. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+278. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+279. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+280. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+281. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+282. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+283. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+284. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+285. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+286. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+287. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+288. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+289. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+290. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+291. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+292. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+293. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+294. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+295. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+296. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+297. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+298. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+299. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+300. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+301. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+302. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+303. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+304. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+305. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+306. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+307. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+308. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+309. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+310. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+311. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+312. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+313. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+314. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+315. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+316. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+317. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+318. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+319. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+320. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+321. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+322. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+323. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+324. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+325. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+326. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+327. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+328. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+329. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+330. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+331. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+332. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+333. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+334. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+335. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+336. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+337. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs:isReferingTo
+338. rdfs:isReferingTo rdf:type owl:NamedIndividual ,
+                               :Things ;
+                      :hasName "isReferingTo" .
+
+
+###  rdfs

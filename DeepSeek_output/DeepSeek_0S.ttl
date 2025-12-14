@@ -1,0 +1,126 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/ns#> .
+@prefix schema: <http://schema.org/> .
+
+owl:Ontology rdf:type owl:Ontology ;
+    rdfs:label "Laser Cutter Training Ontology" ;
+    rdfs:comment "This ontology defines the main training activities for operating a Trotec laser cutter in an Extended Reality environment." .
+
+ex:LaserCutterTrainingActivity rdf:type owl:Class ;
+    rdfs:label "Laser Cutter Training Activity" ;
+    rdfs:comment "The main training activity for operating a Trotec laser cutter in an Extended Reality environment." .
+
+ex:PowerOnMachine ex:title "Power On the Machine" ;
+    ex:description "Students will learn to power on the laser cutter using the XR headset." ;
+    rdfs:label "Power On the Machine" ;
+    rdfs:comment "Initiate the laser cutter by putting on the XR headset and powering it on." ;
+    ex:augmentationEffect ex:VisualIndicator1 .
+
+ex:VisualIndicator1 rdf:type owl:Class ;
+    rdfs:label "Visual Indicator 1" ;
+    rdfs:comment "A visual indicator guiding the user to power on the machine." ;
+    ex:hasAugmentation ex:PowerOnMachine .
+
+ex:PositionMaterials ex:title "Position Materials" ;
+    ex:description "Learners will position materials on the cutting bed using the XR interface." ;
+    rdfs:label "Position Materials" ;
+    rdfs:comment "Position materials on the cutting bed for laser cutting." ;
+    ex:augmentationEffect ex:VisualIndicator2 .
+
+ex:VisualIndicator2 rdf:type owl:Class ;
+    rdfs:label "Visual Indicator 2" ;
+    rdfs:comment "A visual indicator guiding the user to position materials correctly." ;
+    ex:hasAugmentation ex:PositionMaterials .
+
+ex:CalibrateNozzle ex:title "Calibrate the Nozzle" ;
+    ex:description "Students will calibrate the nozzle to ensure precise cutting." ;
+    rdfs:label "Calibrate the Nozzle" ;
+    rdfs:comment "Adjust the nozzle settings to achieve optimal cutting precision." ;
+    ex:augmentationEffect ex:VisualIndicator3 .
+
+ex:VisualIndicator3 rdf:type owl:Class ;
+    rdfs:label "Visual Indicator 3" ;
+    rdfs:comment "A visual indicator guiding the user to calibrate the nozzle." ;
+    ex:hasAugmentation ex:CalibrateNozzle .
+
+ex:SetupDesign ex:title "Setup Design" ;
+    ex:description "Configure the design on a connected computer using the XR interface." ;
+    rdfs:label "Setup Design" ;
+    rdfs:comment "Set up the design on the computer for the laser cutter." ;
+    ex:augmentationEffect ex:VisualIndicator4 .
+
+ex:VisualIndicator4 rdf:type owl:Class ;
+    rdfs:label "Visual Indicator 4" ;
+    rdfs:comment "A visual indicator guiding the user to set up the design." ;
+    ex:hasAugmentation ex:SetupDesign .
+
+ex:AdjustVacuum ex:title "Adjust Vacuum" ;
+    ex:description "Adjust the vacuum settings to ensure proper material attachment." ;
+    rdfs:label "Adjust Vacuum" ;
+    rdfs:comment "Adjust the vacuum settings for a secure material attachment." ;
+    ex:augmentationEffect ex:VisualIndicator5 .
+
+ex:VisualIndicator5 rdf:type owl:Class ;
+    rdfs:label "Visual Indicator 5" ;
+    rdfs:comment "A visual indicator guiding the user to adjust the vacuum settings." ;
+    ex:hasAugmentation ex:AdjustVacuum .
+
+ex:StartCutting ex:title "Start the Cutting Process" ;
+    ex:description "Initiate the cutting process using the XR interface." ;
+    rdfs:label "Start the Cutting Process" ;
+    rdfs:comment "Start the cutting process to cut the material as per the design." ;
+    ex:augmentationEffect ex:VisualIndicator6 .
+
+ex:VisualIndicator6 rdf:type owl:Class ;
+    rdfs:label "Visual Indicator 6" ;
+    rdfs:comment "A visual indicator guiding the user to start the cutting process." ;
+    ex:hasAugmentation ex:StartCutting .
+
+ex:PowerOnMachine rdfs:domain ex:LaserCutterTrainingActivity ;
+    rdfs:range ex:LaserCutterTrainingActivity .
+ex:PositionMaterials rdfs:domain ex:LaserCutterTrainingActivity ;
+    rdfs:range ex:LaserCutterTrainingActivity .
+ex:CalibrateNozzle rdfs:domain ex:LaserCutterTrainingActivity ;
+    rdfs:range ex:LaserCutterTrainingActivity .
+ex:SetupDesign rdfs:domain ex:LaserCutterTrainingActivity ;
+    rdfs:range ex:LaserCutterTrainingActivity .
+ex:AdjustVacuum rdfs:domain ex:LaserCutterTrainingActivity ;
+    rdfs:range ex:LaserCutterTrainingActivity .
+ex:StartCutting rdfs:domain ex:LaserCutterTrainingActivity ;
+    rdfs:range ex:LaserCutterTrainingActivity .
+
+ex:VisualIndicator1 rdfs:domain ex:Instruction ;
+    rdfs:range ex:VisualIndicator1 .
+ex:VisualIndicator2 rdfs:domain ex:Instruction ;
+    rdfs:range ex:VisualIndicator2 .
+ex:VisualIndicator3 rdfs:domain ex:Instruction ;
+    rdfs:range ex:VisualIndicator3 .
+ex:VisualIndicator4 rdfs:domain ex:Instruction ;
+    rdfs:range ex:VisualIndicator4 .
+ex:VisualIndicator5 rdfs:domain ex:Instruction ;
+    rdfs:range ex:VisualIndicator5 .
+ex:VisualIndicator6 rdfs:domain ex:Instruction ;
+    rdfs:range ex:VisualIndicator6 .
+
+ex:Instruction rdf:type owl:Class ;
+    rdfs:label "Instruction" ;
+    rdfs:comment "A training instruction for a specific action." .
+
+ex:hasAugmentation rdf:type owl:ObjectProperty ;
+    rdfs:label "has Augmentation" ;
+    rdfs:comment "Indicates the augmentation effect for an instruction." ;
+    rdfs:domain ex:Instruction ;
+    rdfs:range ex:AugmentationEffect .
+
+ex:AugmentationEffect rdf:type owl:Class ;
+    rdfs:label "Augmentation Effect" ;
+    rdfs:comment "A visual or auditory effect to guide the user through an action." .
+
+ex:hasAugmentation rdf:type owl:ObjectProperty ;
+    rdfs:label "has Augmentation" ;
+    rdfs:comment "Indicates the augmentation effect for an instruction." ;
+    rdfs:domain ex:Instruction ;
+    rdfs:range ex:AugmentationEffect .

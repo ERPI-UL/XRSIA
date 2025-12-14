@@ -1,0 +1,136 @@
+Here's the OWL ontology in Turtle format for the given XR training scenario:
+
+```turtle
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <http://www.semanticweb.org/lf2l/ontologies/2025/4/laser_cutter_training#> .
+
+:LaserCutterTraining
+    a owl:Ontology .
+
+:LaserCutterActivity
+    a owl:NamedIndividual ,
+    :Activity ;
+    rdfs:label "Laser Cutter Activity" ;
+    rdfs:comment "Main training activity for operating a Trotec laser cutter in an XR environment." .
+
+:PowerOnInstruction
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Power On" ;
+    rdfs:comment "Instructs the user to power on the laser cutter." ;
+    :hasAction :PowerOn .
+
+:PositionMaterialInstruction
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Position Material" ;
+    rdfs:comment "Instructs the user to position materials on the cutting bed." ;
+    :hasAction :PositionMaterial .
+
+:CalibrateNozzleInstruction
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Calibrate Nozzle" ;
+    rdfs:comment "Instructs the user to calibrate the nozzle for optimal cutting." ;
+    :hasAction :CalibrateNozzle .
+
+:ConfigureDesignInstruction
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Configure Design" ;
+    rdfs:comment "Instructs the user to configure the design on a connected computer." ;
+    :hasAction :ConfigureDesign .
+
+:AdjustVacuumInstruction
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Adjust Vacuum" ;
+    rdfs:comment "Instructs the user to adjust the vacuum settings for optimal cutting." ;
+    :hasAction :AdjustVacuum .
+
+:PowerOn
+    a owl:NamedIndividual ,
+    :Action ;
+    rdfs:label "Power On" ;
+    rdfs:comment "Action of powering on the laser cutter." ;
+    :hasAugmentation :PowerOnAugmentation .
+
+:PositionMaterial
+    a owl:NamedIndividual ,
+    :Action ;
+    rdfs:label "Position Material" ;
+    rdfs:comment "Action of positioning materials on the cutting bed." ;
+    :hasAugmentation :MaterialPositionAugmentation .
+
+:CalibrateNozzle
+    a owl:NamedIndividual ,
+    :Action ;
+    rdfs:label "Calibrate Nozzle" ;
+    rdfs:comment "Action of calibrating the nozzle for optimal cutting." ;
+    :hasAugmentation :NozzleCalibrationAugmentation .
+
+:ConfigureDesign
+    a owl:NamedIndividual ,
+    :Action ;
+    rdfs:label "Configure Design" ;
+    rdfs:comment "Action of configuring the design on a connected computer." ;
+    :hasAugmentation :DesignConfigurationAugmentation .
+
+:AdjustVacuum
+    a owl:NamedIndividual ,
+    :Action ;
+    rdfs:label "Adjust Vacuum" ;
+    rdfs:comment "Action of adjusting the vacuum settings for optimal cutting." ;
+    :hasAugmentation :VacuumAdjustmentAugmentation .
+
+:PowerOnAugmentation
+    a owl:NamedIndividual ,
+    :Augmentation ;
+    rdfs:label "Power On Augmentation" ;
+    rdfs:comment "Visual indicator to guide users during power on action." .
+
+:MaterialPositionAugmentation
+    a owl:NamedIndividual ,
+    :Augmentation ;
+    rdfs:label "Material Position Augmentation" ;
+    rdfs:comment "Visual indicator to guide users during material positioning action." .
+
+:NozzleCalibrationAugmentation
+    a owl:NamedIndividual ,
+    :Augmentation ;
+    rdfs:label "Nozzle Calibration Augmentation" ;
+    rdfs:comment "Visual indicator to guide users during nozzle calibration action." .
+
+:DesignConfigurationAugmentation
+    a owl:NamedIndividual ,
+    :Augmentation ;
+    rdfs:label "Design Configuration Augmentation" ;
+    rdfs:comment "Visual indicator to guide users during design configuration action." .
+
+:VacuumAdjustmentAugmentation
+    a owl:NamedIndividual ,
+    :Augmentation ;
+    rdfs:label "Vacuum Adjustment Augmentation" ;
+    rdfs:comment "Visual indicator to guide users during vacuum adjustment action." .
+
+:hasAction
+    a owl:ObjectProperty ,
+    owl:FunctionalProperty ;
+    rdfs:label "has action" ;
+    rdfs:comment "The action associated with an instruction." ;
+    rdfs:domain :Instruction ;
+    rdfs:range :Action .
+
+:hasAugmentation
+    a owl:ObjectProperty ,
+    owl:FunctionalProperty ;
+    rdfs:label "has augmentation" ;
+    rdfs:comment "The augmentation effect associated with an action." ;
+    rdfs:domain :Action ;
+    rdfs:range :Augmentation .
+```
+
+This ontology represents the main training activity of the scenario, including five context-relevant actions, associated instructions, and augmentation effects. It is semantically coherent, human-readable, and logically structured.

@@ -1,0 +1,103 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://www.example.com/xr-training#> .
+
+:LaserCuttingTraining a owl:Ontology .
+
+:PowerOn
+    a :TrainingAction ;
+    rdfs:label "Power On" ;
+    rdfs:comment "Initiate the laser cutter by turning it on using the power switch." ;
+    :hasInstruction :PowerOnInstructions .
+
+:PowerOnInstructions
+    a :Instruction ;
+    rdfs:label "Power On Instructions" ;
+    rdfs:comment "Locate the power switch on the laser cutter and turn it on." .
+
+:PositionMaterial
+    a :TrainingAction ;
+    rdfs:label "Position Material" ;
+    rdfs:comment "Place the material to be cut on the cutting bed of the laser cutter." ;
+    :hasInstruction :PositionMaterialInstructions ;
+    :hasAugmentation :MaterialHighlight .
+
+:PositionMaterialInstructions
+    a :Instruction ;
+    rdfs:label "Position Material Instructions" ;
+    rdfs:comment "Carefully place the material on the cutting bed, ensuring it is flat and secure." .
+
+:MaterialHighlight
+    a :AugmentationEffect ;
+    rdfs:label "Material Highlight" ;
+    rdfs:comment "A visual indicator, such as a glowing outline, around the material to be cut." .
+
+:CalibrateNozzle
+    a :TrainingAction ;
+    rdfs:label "Calibrate Nozzle" ;
+    rdfs:comment "Adjust the nozzle to ensure accurate cutting." ;
+    :hasInstruction :CalibrateNozzleInstructions .
+
+:CalibrateNozzleInstructions
+    a :Instruction ;
+    rdfs:label "Calibrate Nozzle Instructions" ;
+    rdfs:comment "Use the calibration tool to adjust the nozzle height and ensure it is properly aligned with the cutting bed." .
+
+:ConfigureDesign
+    a :TrainingAction ;
+    rdfs:label "Configure Design" ;
+    rdfs:comment "Set up the design to be cut on the connected computer." ;
+    :hasInstruction :ConfigureDesignInstructions .
+
+:ConfigureDesignInstructions
+    a :Instruction ;
+    rdfs:label "Configure Design Instructions" ;
+    rdfs:comment "Open the design software, load the desired file, and configure the cutting settings." .
+
+:AdjustVacuum
+    a :TrainingAction ;
+    rdfs:label "Adjust Vacuum" ;
+    rdfs:comment "Configure the vacuum settings to ensure proper material retention during cutting." ;
+    :hasInstruction :AdjustVacuumInstructions .
+
+:AdjustVacuumInstructions
+    a :Instruction ;
+    rdfs:label "Adjust Vacuum Instructions" ;
+    rdfs:comment "Use the vacuum controls to adjust the suction strength and ensure the material remains secure during cutting." .
+
+:InitiateCutting
+    a :TrainingAction ;
+    rdfs:label "Initiate Cutting" ;
+    rdfs:comment "Start the cutting process on the laser cutter." ;
+    :hasInstruction :InitiateCuttingInstructions .
+
+:InitiateCuttingInstructions
+    a :Instruction ;
+    rdfs:label "Initiate Cutting Instructions" ;
+    rdfs:comment "Review the design and settings, then initiate the cutting process using the start button." .
+
+:hasInstruction a owl:ObjectProperty, rdfs:subPropertyOf owl:seeAlso ;
+    rdfs:label "has Instruction" ;
+    rdfs:comment "The instruction associated with a training action." ;
+    rdfs:range :Instruction .
+
+:hasAugmentation a owl:ObjectProperty, rdfs:subPropertyOf owl:seeAlso ;
+    rdfs:label "has Augmentation" ;
+    rdfs:comment "The augmentation effect associated with a training action." ;
+    rdfs:range :AugmentationEffect .
+
+:TrainingAction a owl:Class ;
+    rdfs:label "Training Action" ;
+    rdfs:comment "An action performed during the laser cutting training scenario." .
+
+:Instruction a owl:Class ;
+    rdfs:label "Instruction" ;
+    rdfs:comment "An instruction associated with a training action." .
+
+:AugmentationEffect a owl:Class ;
+    rdfs:label "Augmentation Effect" ;
+    rdfs:comment "A visual indicator used to guide users during the training scenario." .
+
+[] a owl:Ontology .

@@ -1,0 +1,1151 @@
+1. **Key elements and structure**:
+   - **Things** (owl:Thing)
+   - **Places** (owl:Place)
+   - **Persons** (owl:Person)
+   - **Things** can be either **Devices** (owl:Device) or **Objects** (owl:Object)
+   - **Devices** can be further categorized into **Sensors** (owl:Sensor) and **Tools** (owl:Tool)
+   - **Persons** can have **hasDetactables** (hasDetactables) which are **Detectable** (Detectable) things that can be tracked by AR devices
+   - **Places** can have **hasAction** (hasAction) which is a **Action** (Action) that happens at that place
+   - **Action** can have **hasInstruction** (hasInstruction) which is a **Instruction** (Instruction)
+   - **Instruction** can have **hasMediaURL** (hasMediaURL) and **hasPoi** (hasPoi) which is a **Poi** (Poi)
+   - **Poi** can be either **Primitives** (Primitives) or **Warnings** (Warnings)
+
+2. **Ontology generation**:
+
+```turtle
+@prefix : <http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/> .
+
+<http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/> rdf:type owl:Ontology .
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasDescription
+:hasDescription rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Action ;
+                rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasDetactables
+:hasDetactables rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Persons ;
+                rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasInstruction
+:hasInstruction rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Action ;
+                rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasLanguage
+:hasLanguage rdf:type owl:DatatypeProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( :Activate
+                                         :Deactivates
+                                       )
+                         ] ;
+             rdfs:range xsd:language .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasMbox
+:hasMbox rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Persons ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasMediaURL
+:hasMediaURL rdf:type owl:DatatypeProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( :Activate
+                                         :Deactivates
+                                       )
+                         ] ;
+             rdfs:range xsd:anyURI .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasMode
+:hasMode rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Trigger ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:domain [ rdf:type owl:Class ;
+                       owl:unionOf ( :Action
+                                     :Apps
+                                     :Devices
+                                     :Persons
+                                     :Places
+                                     :Things
+                                   )
+                     ] ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasPassword
+:hasPassword rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Sensors ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasScale
+:hasScale rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Primitives ;
+          rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasTarget
+:hasTarget rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Trigger ;
+           rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasText
+:hasText rdf:type owl:DatatypeProperty ;
+         rdfs:domain [ rdf:type owl:Class ;
+                       owl:unionOf ( :Activate
+                                     :Deactivates
+                                     :Messages
+                                   )
+                     ] ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasTitle
+:hasTitle rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Apps ;
+          rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasType
+:hasType rdf:type owl:DatatypeProperty ;
+         rdfs:domain [ rdf:type owl:Class ;
+                       owl:unionOf ( :Action
+                                     :Apps
+                                     :Devices
+                                     :Persons
+                                     :Places
+                                     :Things
+                                   )
+                     ] ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasUrl
+:hasUrl rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Apps ;
+        rdfs:range xsd:anyURI .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasUsername
+:hasUsername rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Sensors ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasViewport
+:hasViewport rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Primitives ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasX-offset
+:hasX-offset rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Primitives ;
+             rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasX-rotation
+:hasX-rotation rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Primitives ;
+               rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasX-size
+:hasX-size rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Primitives ;
+           rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasY-offset
+:hasY-offset rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Primitives ;
+             rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasY-rotation
+:hasY-rotation rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Primitives ;
+               rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasY-size
+:hasY-size rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Primitives ;
+           rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasZ-offset
+:hasZ-offset rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Primitives ;
+             rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasZ-rotation
+:hasZ-rotation rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Primitives ;
+               rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasZ-size
+:hasZ-size rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Primitives ;
+           rdfs:range xsd:float .
+
+#################################################################
+#    Object properties
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/activate
+:activate rdf:type owl:ObjectProperty ;
+           rdfs:domain :Trigger ;
+           rdfs:range :Activate ;
+           rdfs:comment "Things that should be activated by the trigger"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/augmentations
+:augmentations rdf:type owl:ObjectProperty ;
+               rdfs:domain :Sensors ;
+               rdfs:range :Augmentation ;
+               rdfs:comment "Augmentations that can be generated by the sensor"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/deactivates
+:deactivates rdf:type owl:ObjectProperty ;
+             rdfs:domain :Trigger ;
+             rdfs:range :Deactivates ;
+             rdfs:comment "Things that should be deactivated by the trigger"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasAugmentation
+:hasAugmentation rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Action ;
+                 rdfs:range :Augmentation ;
+                 rdfs:comment "Augmentation that is part of the action"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasDestination
+:hasDestination rdf:type owl:ObjectProperty ;
+                rdfs:domain :Messages ;
+                rdfs:range :Persons ;
+                rdfs:comment "The intended recipient of the message"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasOrigin
+:hasOrigin rdf:type owl:ObjectProperty ;
+           rdfs:domain :Messages ;
+           rdfs:range :Persons ;
+           rdfs:comment "The sender of the message"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasTargetEntity
+:hasTargetEntity rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Action ;
+                 rdfs:range [ rdf:type owl:Class ;
+                              owl:unionOf ( :Places
+                                            :Things
+                                          )
+                            ] ;
+                 rdfs:comment "The entity that the action is directed towards"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/hasTrigger
+:hasTrigger rdf:type owl:ObjectProperty ;
+            rdfs:domain :Action ;
+            rdfs:range :Trigger ;
+            rdfs:comment "Trigger that initiates the action"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/isActionType
+:isActionType rdf:type owl:ObjectProperty ;
+              rdfs:domain :Action ;
+              rdfs:range :ActionType ;
+              rdfs:comment "Type of the action"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/isDisplayedOn
+:isDisplayedOn rdf:type owl:ObjectProperty ;
+               rdfs:domain :Primitives ;
+               rdfs:range :ViewportType ;
+               rdfs:comment "The type of viewport on which the primitive is displayed"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/isDisplayedThrough
+:isDisplayedThrough rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Primitives ;
+                    rdfs:range :DeviceType ;
+                    rdfs:comment "The type of AR device through which the primitive is displayed"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/isReferingTo
+:isReferingTo rdf:type owl:ObjectProperty ;
+              rdfs:domain :Warnings ;
+              rdfs:range :WarningsType ;
+              rdfs:comment "Type of warning"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/isTargeting
+:isTargeting rdf:type owl:ObjectProperty ;
+             rdfs:domain :Trigger ;
+             rdfs:range :Detectable ;
+             rdfs:comment "Detectable that the trigger is targeting"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/shouldSelfRemove
+:shouldSelfRemove rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Augmentation ;
+                  rdfs:range :Boolean ;
+                  rdfs:comment "Whether the augmentation should automatically disappear after a short period of time"@en .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/useDetactable
+:useDetactable rdf:type owl:ObjectProperty ;
+               rdfs:domain :Action ;
+               rdfs:range :Detectable ;
+               rdfs:comment "Detectable that is used in the action"@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/onEnter
+:onEnter rdf:type owl:AnnotationProperty .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/onExit
+:onExit rdf:type owl:AnnotationProperty .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/visibilityTime
+:visibilityTime rdf:type owl:AnnotationProperty .
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Action
+:Action rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/ActionType
+:ActionType rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activate
+:Activate rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable
+:Activateable rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activity
+:Activity rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Apps
+:Apps rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Augmentation
+:Augmentation rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Deactivates
+:Deactivates rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Deactivatable
+:Deactivatable rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Detectable
+:Detectable rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Devices
+:Devices rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Ifs
+:Ifs rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Instruction
+:Instruction rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Messages
+:Messages rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Poi
+:Poi rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Primitives
+:Primitives rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/SensorType
+:SensorType rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Sensors
+:Sensors rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Things
+:Things rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Trigger
+:Trigger rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/TriggerType
+:TriggerType rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/ViewportType
+:ViewportType rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Warnings
+:Warnings rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/WarningsType
+:WarningsType rdf:type owl:Class .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Workplace
+:Workplace rdf:type owl:Class .
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Action1
+:Action1 rdf:type owl:NamedIndividual ,
+                  :Action ;
+           :hasInstruction :Instruction1 ;
+           :hasTargetEntity :trotec_laser_cutter ;
+           :isActionType :action_type_activate ;
+           :useDetactable :tracking_device .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Action2
+:Action2 rdf:type owl:NamedIndividual ,
+                  :Action ;
+           :hasInstruction :Instruction2 ;
+           :hasTargetEntity :laser_head ;
+           :isActionType :action_type_activate ;
+           :useDetactable :tracking_device .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Action3
+:Action3 rdf:type owl:NamedIndividual ,
+                  :Action ;
+           :hasInstruction :Instruction3 ;
+           :hasTargetEntity :control_panel ;
+           :isActionType :action_type_activate ;
+           :useDetactable :tracking_device .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activate1
+:Activate1 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :augmentation1 ;
+           :hasScale 1.0 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activate2
+:Activate2 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :augmentation2 ;
+           :hasScale 1.0 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activate3
+:Activate3 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :augmentation3 ;
+           :hasScale 1.0 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable1
+:Activateable1 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "Trotec Laser Cutter" ;
+               :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable2
+:Activateable2 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "Safety Glasses" ;
+               :hasType "protective_equipment" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable3
+:Activateable3 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "Workbench" ;
+               :hasType "furniture" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activity1
+:Activity1 rdf:type owl:NamedIndividual ,
+                    :Activity ;
+           :hasName "Laser Cutting Training" ;
+           :hasDescription "Learn to operate a Trotec laser cutter safely" ;
+           :hasType "training" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activity2
+:Activity2 rdf:type owl:NamedIndividual ,
+                    :Activity ;
+           :hasName "Welding Simulation" ;
+           :hasDescription "Practice welding techniques in a virtual environment" ;
+           :hasType "simulation" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activity3
+:Activity3 rdf:type owl:NamedIndividual ,
+                    :Activity ;
+           :hasName "Assembly Line Workflow" ;
+           :hasDescription "Learn and practice assembly line processes" ;
+           :hasType "training" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/ActionType1
+:ActionType1 rdf:type owl:NamedIndividual ,
+                      :ActionType ;
+             :hasName "Activate" ;
+             :hasDescription "Trigger the start of an action" ;
+             :hasType "action" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/ActionType2
+:ActionType2 rdf:type owl:NamedIndividual ,
+                      :ActionType ;
+             :hasName "Deactivates" ;
+             :hasDescription "Trigger the end of an action" ;
+             :hasType "action" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activate4
+:Activate4 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :augmentation4 ;
+           :hasScale 1.0 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activate5
+:Activate5 rdf:type owl:NamedIndividual ,
+                    :Activate ;
+           :hasAugmentation :augmentation5 ;
+           :hasScale 1.0 .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable4
+:Activateable4 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "CNC Machine" ;
+               :hasType "machine" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable5
+:Activateable5 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "3D Printer" ;
+               :hasType "machine" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable6
+:Activateable6 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "PLC Control Panel" ;
+               :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable7
+:Activateable7 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "Safety Signs" ;
+               :hasType "warning" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable8
+:Activateable8 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "Emergency Stop Button" ;
+               :hasType "control" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable9
+:Activateable9 rdf:type owl:NamedIndividual ,
+                        :Activateable ;
+               :hasName "Power Switch" ;
+               :hasType "control" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable10
+:Activateable10 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Computer Workstation" ;
+                :hasType "workplace" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable11
+:Activateable11 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Assembly Line" ;
+                :hasType "workplace" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable12
+:Activateable12 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Training Room" ;
+                :hasType "place" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable13
+:Activateable13 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Virtual Reality Headset" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable14
+:Activateable14 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Augmented Reality Glasses" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable15
+:Activateable15 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Smartphone" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable16
+:Activateable16 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Tablet" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable17
+:Activateable17 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Wearable Device" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable18
+:Activateable18 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Sensors" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable19
+:Activateable19 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Cameras" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable20
+:Activateable20 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Speakers" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable21
+:Activateable21 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Microphones" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable22
+:Activateable22 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Projectors" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable23
+:Activateable23 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Haptic Devices" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable24
+:Activateable24 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Eye Tracking Devices" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable25
+:Activateable25 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Gaze Trackers" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable26
+:Activateable26 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Gesture Recognition Systems" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable27
+:Activateable27 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Fitness Trackers" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable28
+:Activateable28 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Smart Watches" ;
+                :hasType "device" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable29
+:Activateable29 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Keycards" ;
+                :hasType "access_control" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable30
+:Activateable30 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "RFID Tags" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable31
+:Activateable31 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Barcode Labels" ;
+                :hasType "identification" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable32
+:Activateable32 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "QR Codes" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable33
+:Activateable33 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "NFC Tags" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable34
+:Activateable34 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Bluetooth Devices" ;
+                :hasType "communication" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable35
+:Activateable35 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Wi-Fi Routers" ;
+                :hasType "infrastructure" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable36
+:Activateable36 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Power Outlets" ;
+                :hasType "infrastructure" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable37
+:Activateable37 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Lighting Fixtures" ;
+                :hasType "infrastructure" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable38
+:Activateable38 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Heating Systems" ;
+                :hasType "infrastructure" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable39
+:Activateable39 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Ventilation Systems" ;
+                :hasType "infrastructure" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable40
+:Activateable40 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Safety Showers" ;
+                :hasType "safety" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable41
+:Activateable41 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Eye Wash Stations" ;
+                :hasType "safety" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable42
+:Activateable42 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "First Aid Kits" ;
+                :hasType "safety" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable43
+:Activateable43 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Fire Extinguishers" ;
+                :hasType "safety" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable44
+:Activateable44 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Safety Signs" ;
+                :hasType "warning" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable45
+:Activateable45 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Warning Labels" ;
+                :hasType "warning" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable46
+:Activateable46 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Instruction Manuals" ;
+                :hasType "instruction" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable47
+:Activateable47 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Training Materials" ;
+                :hasType "training" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable48
+:Activateable48 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Workplace Guidelines" ;
+                :hasType "regulation" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable49
+:Activateable49 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Company Policies" ;
+                :hasType "regulation" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable50
+:Activateable50 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Industry Standards" ;
+                :hasType "regulation" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable51
+:Activateable51 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Legal Documents" ;
+                :hasType "document" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable52
+:Activateable52 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Technical Drawings" ;
+                :hasType "document" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable53
+:Activateable53 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "User Manuals" ;
+                :hasType "document" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable54
+:Activateable54 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Websites" ;
+                :hasType "web" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable55
+:Activateable55 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Apps" ;
+                :hasType "software" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable56
+:Activateable56 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Games" ;
+                :hasType "entertainment" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable57
+:Activateable57 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Music" ;
+                :hasType "entertainment" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable58
+:Activateable58 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Videos" ;
+                :hasType "multimedia" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable59
+:Activateable59 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Pictures" ;
+                :hasType "multimedia" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable60
+:Activateable60 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "3D Models" ;
+                :hasType "3d_model" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable61
+:Activateable61 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable62
+:Activateable62 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Cameras" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable63
+:Activateable63 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Microphones" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable64
+:Activateable64 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Accelerometers" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable65
+:Activateable65 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Gyroscopes" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable66
+:Activateable66 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Magnetometers" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable67
+:Activateable67 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Pressure Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable68
+:Activateable68 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Temperature Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable69
+:Activateable69 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Humidity Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable70
+:Activateable70 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Pedometers" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable71
+:Activateable71 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Radar Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable72
+:Activateable72 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "LIDAR Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable73
+:Activateable73 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Tactile Sensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable74
+:Activateable74 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Bioensors" ;
+                :hasType "sensor" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable75
+:Activateable75 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Eye Trackers" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable76
+:Activateable76 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Fingerprint Scanners" ;
+                :hasType "biometric" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable77
+:Activateable77 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "RFID Readers" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable78
+:Activateable78 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Barcode Scanners" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable79
+:Activateable79 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "GPS Devices" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable80
+:Activateable80 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Augmented Reality Devices" ;
+                :hasType "display" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable81
+:Activateable81 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Virtual Reality Devices" ;
+                :hasType "display" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable82
+:Activateable82 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Projection Devices" ;
+                :hasType "display" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable83
+:Activateable83 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Smart Boards" ;
+                :hasType "controller" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable84
+:Activateable84 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Keyboards" ;
+                :hasType "input" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable85
+:Activateable85 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Mice Detectors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable86
+:Activateable86 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Motion Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable87
+:Activateable87 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Temperature Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable88
+:Activateable88 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Pressure Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable89
+:Activateable89 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Proximity Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable90
+:Activateable90 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Weight Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable91
+:Activateable91 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Image Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable92
+:Activateable92 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Iris Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable93
+:Activateable93 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Odometry Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable94
+:Activateable94 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Time-of-flight Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable95
+:Activateable95 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "LiDAR Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable96
+:Activateable96 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Ultrasonic Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable97
+:Activateable97 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "X-ray Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable98
+:Activateable98 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Infrared Sensors" ;
+                :hasType "detector" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable99
+:Activateable99 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "GPS Devices" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable100
+:Activateable100 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "RFID Tags" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable101
+:Activateable101 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Barcode Labels" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable102
+:Activateable102 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "QR Codes" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable103
+:Activateable103 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "NFC Tags" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable104
+:Activateable104 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "BLE Beacons" ;
+                :hasType "tracking" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable105
+:Activateable105 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Wifi Devices" ;
+                :hasType "communication" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable106
+:Activateable106 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Bluetooth Devices" ;
+                :hasType "communication" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable107
+:Activateable107 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "SMS Devices" ;
+                :hasType "storage" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable108
+:Activateable108 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "SD Cards" ;
+                :hasType "storage" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable109
+:Activateable109 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "USB Devices" ;
+                :hasType "storage" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable110
+:Activateable110 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Printers" ;
+                :hasType "output" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable111
+:Activateable111 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Speakers" ;
+                :hasType "output" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable112
+:Activateable112 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Displays" ;
+                :hasType "output" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable113
+:Activateable113 rdf:type owl:NamedIndividual ,
+                         :Activateable ;
+                :hasName "Projectors" ;
+                :hasType "output" .
+
+###  http://www.semanticweb.org/lf2l/ontologies/2025/4/trotec-laser-cutter-ontology/Activateable114
+:Activateable114 rdf:type owl:NamedIndividual

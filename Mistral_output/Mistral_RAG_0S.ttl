@@ -1,0 +1,85 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://www.semanticweb.org/lf2l/ontologies/2025/4/3devo-xr-laser-training#> .
+
+:LaserCuttingTraining a owl:Ontology .
+
+:OperateLaserCutter
+    a owl:NamedIndividual ,
+    :Activity ;
+    rdfs:label "Operate Laser Cutter" ;
+    rdfs:comment "Train students to safely operate a Trotec laser cutter in an Extended Reality environment." .
+
+:PowerOn
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Power On" ;
+    rdfs:comment "Power on the laser cutter using the control panel." ;
+    :hasActivity :OperateLaserCutter ;
+    :hasAugmentationEffect :PowerOnIndicator .
+
+:PositionMaterial
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Position Material" ;
+    rdfs:comment "Position the material on the cutting bed, ensuring it is flat and secure." ;
+    :hasActivity :OperateLaserCutter ;
+    :hasAugmentationEffect :MaterialPositionIndicator .
+
+:CalibrateNozzle
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Calibrate Nozzle" ;
+    rdfs:comment "Calibrate the laser cutter nozzle using the provided tool." ;
+    :hasActivity :OperateLaserCutter ;
+    :hasAugmentationEffect :NozzleCalibrationIndicator .
+
+:ConfigureDesign
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Configure Design" ;
+    rdfs:comment "Configure the design on the connected computer, ensuring it is correctly aligned with the material." ;
+    :hasActivity :OperateLaserCutter ;
+    :hasAugmentationEffect :DesignConfigurationIndicator .
+
+:InitiateCutting
+    a owl:NamedIndividual ,
+    :Instruction ;
+    rdfs:label "Initiate Cutting" ;
+    rdfs:comment "Initiate the cutting process, ensuring the vacuum is adjusted correctly." ;
+    :hasActivity :OperateLaserCutter ;
+    :hasAugmentationEffect :CuttingInitiationIndicator .
+
+:PowerOnIndicator
+    a owl:NamedIndividual ,
+    :AugmentationEffect ;
+    rdfs:label "Power On Indicator" ;
+    rdfs:comment "Visual indicator to guide users through powering on the laser cutter." .
+
+:MaterialPositionIndicator
+    a owl:NamedIndividual ,
+    :AugmentationEffect ;
+    rdfs:label "Material Position Indicator" ;
+    rdfs:comment "Visual indicator to guide users through positioning the material on the cutting bed." .
+
+:NozzleCalibrationIndicator
+    a owl:NamedIndividual ,
+    :AugmentationEffect ;
+    rdfs:label "Nozzle Calibration Indicator" ;
+    rdfs:comment "Visual indicator to guide users through calibrating the laser cutter nozzle." .
+
+:DesignConfigurationIndicator
+    a owl:NamedIndividual ,
+    :AugmentationEffect ;
+    rdfs:label "Design Configuration Indicator" ;
+    rdfs:comment "Visual indicator to guide users through configuring the design on the connected computer." .
+
+:CuttingInitiationIndicator
+    a owl:NamedIndividual ,
+    :AugmentationEffect ;
+    rdfs:label "Cutting Initiation Indicator" ;
+    rdfs:comment "Visual indicator to guide users through initiating the cutting process." .
+
+[] a owl:Nothing .
+```

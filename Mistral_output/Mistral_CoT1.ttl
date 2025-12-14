@@ -1,0 +1,93 @@
+```turtle
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://www.example.com/xr-training#> .
+
+:XRTrainingOntology a owl:Ontology .
+
+:Learner a rdfs:Class ;
+    rdfs:label "Learner" ;
+    rdfs:comment "An individual learning to operate a laser cutter in an XR environment." .
+
+:LaserCutter a rdfs:Class ;
+    rdfs:label "LaserCutter" ;
+    rdfs:comment "A Trotec laser cutter used for training purposes." .
+
+:MachineStartup a rdfs:Class ;
+    rdfs:label "MachineStartup" ;
+    rdfs:comment "The process of powering on the laser cutter." ;
+    rdfs:subClassOf :TrainingStep .
+
+:MaterialPlacement a rdfs:Class ;
+    rdfs:label "MaterialPlacement" ;
+    rdfs:comment "The process of positioning materials on the cutting bed." ;
+    rdfs:subClassOf :TrainingStep .
+
+:NozzleCalibration a rdfs:Class ;
+    rdfs:label "NozzleCalibration" ;
+    rdfs:comment "The process of calibrating the laser cutter's nozzle." ;
+    rdfs:subClassOf :TrainingStep .
+
+:DesignSetup a rdfs:Class ;
+    rdfs:label "DesignSetup" ;
+    rdfs:comment "The process of configuring the design on a connected computer." ;
+    rdfs:subClassOf :TrainingStep .
+
+:VacuumAdjustment a rdfs:Class ;
+    rdfs:label "VacuumAdjustment" ;
+    rdfs:comment "The process of adjusting the vacuum settings." ;
+    rdfs:subClassOf :TrainingStep .
+
+:CuttingInitiation a rdfs:Class ;
+    rdfs:label "CuttingInitiation" ;
+    rdfs:comment "The process of starting the cutting process." ;
+    rdfs:subClassOf :TrainingStep .
+
+:TrainingStep a rdfs:Class ;
+    rdfs:label "TrainingStep" ;
+    rdfs:comment "A step in the laser cutter operation training process." .
+
+:powersOn a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "powersOn" ;
+    rdfs:domain :Learner ;
+    rdfs:range :LaserCutter ;
+    rdfs:comment "The action of a learner powering on the laser cutter." .
+
+:positionsMaterial a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "positionsMaterial" ;
+    rdfs:domain :Learner ;
+    rdfs:range :MaterialPlacement ;
+    rdfs:comment "The action of a learner positioning materials on the cutting bed." .
+
+:calibratesNozzle a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "calibratesNozzle" ;
+    rdfs:domain :Learner ;
+    rdfs:range :NozzleCalibration ;
+    rdfs:comment "The action of a learner calibrating the laser cutter's nozzle." .
+
+:setupsDesign a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "setupsDesign" ;
+    rdfs:domain :Learner ;
+    rdfs:range :DesignSetup ;
+    rdfs:comment "The action of a learner configuring the design on a connected computer." .
+
+:adjustsVacuum a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "adjustsVacuum" ;
+    rdfs:domain :Learner ;
+    rdfs:range :VacuumAdjustment ;
+    rdfs:comment "The action of a learner adjusting the vacuum settings." .
+
+:initsCutting a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "initsCutting" ;
+    rdfs:domain :Learner ;
+    rdfs:range :CuttingInitiation ;
+    rdfs:comment "The action of a learner starting the cutting process." .
+
+:performs a rdf:Property, owl:FunctionalProperty ;
+    rdfs:label "performs" ;
+    rdfs:domain :Learner ;
+    rdfs:range :TrainingStep ;
+    rdfs:comment "The action of a learner performing a training step." .
+```

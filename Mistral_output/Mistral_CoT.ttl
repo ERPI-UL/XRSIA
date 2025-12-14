@@ -1,0 +1,67 @@
+```turtle
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <http://www.example.com/xr-training#> .
+
+:LaserCutter a owl:Class ;
+    rdfs:label "Laser Cutter" ;
+    rdfs:comment "A machine used for laser cutting." .
+
+:MachineStartup a owl:Class ;
+    rdfs:label "Machine Startup" ;
+    rdfs:comment "The process of starting up the laser cutter." .
+
+:MaterialPlacement a owl:Class ;
+    rdfs:label "Material Placement" ;
+    rdfs:comment "The process of placing materials on the cutting bed." .
+
+:NozzleCalibration a owl:Class ;
+    rdfs:label "Nozzle Calibration" ;
+    rdfs:comment "The process of calibrating the laser cutter's nozzle." .
+
+:DesignSetup a owl:Class ;
+    rdfs:label "Design Setup" ;
+    rdfs:comment "The process of configuring the design on a connected computer." .
+
+:VacuumAdjustment a owl:Class ;
+    rdfs:label "Vacuum Adjustment" ;
+    rdfs:comment "The process of adjusting the vacuum settings." .
+
+:CuttingInitiation a owl:Class ;
+    rdfs:label "Cutting Initiation" ;
+    rdfs:comment "The process of starting the cutting process." .
+
+:powersOn a owl:ObjectProperty ;
+    rdfs:label "powers on" ;
+    rdfs:comment "The action of powering on the laser cutter." ;
+    :LaserCutter :MachineStartup .
+
+:positionsMaterial a owl:ObjectProperty ;
+    rdfs:label "positions material" ;
+    rdfs:comment "The action of positioning materials on the cutting bed." ;
+    :LaserCutter :MaterialPlacement .
+
+:calibratesNozzle a owl:ObjectProperty ;
+    rdfs:label "calibrates nozzle" ;
+    rdfs:comment "The action of calibrating the laser cutter's nozzle." ;
+    :LaserCutter :NozzleCalibration .
+
+:configuresDesign a owl:ObjectProperty ;
+    rdfs:label "configures design" ;
+    rdfs:comment "The action of configuring the design on a connected computer." ;
+    :LaserCutter :DesignSetup .
+
+:adjustsVacuum a owl:ObjectProperty ;
+    rdfs:label "adjusts vacuum" ;
+    rdfs:comment "The action of adjusting the vacuum settings." ;
+    :LaserCutter :VacuumAdjustment .
+
+:initsCutting a owl:ObjectProperty ;
+    rdfs:label "inits cutting" ;
+    rdfs:comment "The action of starting the cutting process." ;
+    :LaserCutter :CuttingInitiation .
+
+:LaserCutterOntology a owl:Ontology .
+```

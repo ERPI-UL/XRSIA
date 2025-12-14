@@ -1,0 +1,1424 @@
+
+
+        Output:
+        ```
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix xml: <http://www.w3.org/XML/1998/namespace> .
+        @prefix ex: <http://www.semanticweb.org/lf2l/ontologies/2023/5/laser-cutter-training-ontology#> .
+        @prefix dcterms: <http://purl.org/dc/terms/> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xml: <http://www.w3.org/XML/1998/namespace> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+        ex:LaserCutterTraining
+        rdf:type owl:Ontology ;
+             dcterms:creator "LF2L"@en ;
+             dcterms:created "2023-05-01"^^xsd:date ;
+             dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+             dcterms:title "Laser Cutter Training Ontology"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:Action
+        rdf:type owl:Class ;
+             rdfs:label "Action"@en ;
+             rdfs:comment "Indicates an action to be performed in the training scenario"@en .
+
+        ex:AugmentationEffect
+        rdf:type owl:Class ;
+             rdfs:label "AugmentationEffect"@en ;
+             rdfs:comment "Indicates an augmentation effect to be used in the training scenario"@en .
+
+        ex:Instruction
+        rdf:type owl:Class ;
+             rdfs:label "Instruction"@en ;
+             rdfs:comment "Indicates an instruction to be used in the training scenario"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "Indicates the title of the instruction"@en .
+
+        ex:hasAugmentationEffectType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:AugmentationEffect ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasAugmentationEffectType"@en ;
+             rdfs:comment "Indicates the type of the augmentation effect"@en .
+
+        ex:hasAugmentationEffect
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:AugmentationEffect ;
+             rdfs:label "hasAugmentationEffect"@en ;
+             rdfs:comment "Indicates the augmentation effect associated with the action"@en .
+
+        ex:hasInstruction
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range ex:Instruction ;
+             rdfs:label "hasInstruction"@en ;
+             rdfs:comment "Indicates the instruction associated with the action"@en .
+
+        ex:hasType
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Action ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasType"@en ;
+             rdfs:comment "Indicates the type of the action"@en .
+
+        ex:hasDescription
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasDescription"@en ;
+             rdfs:comment "Indicates the description of the instruction"@en .
+
+        ex:hasTitle
+        rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:Instruction ;
+             rdfs:range xsd:string ;
+             rdfs:label "hasTitle"@en ;
+             rdfs:comment "
